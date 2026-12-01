@@ -149,6 +149,7 @@ function getActiveNavId() {
     const path = window.location.pathname;
     const hash = window.location.hash;
     if (path.includes('about.html')) return 'about';
+    if (path.includes('research.html')) return 'research';
     const isHome = path.endsWith('/') || path.endsWith('index.html');
     if (!isHome) return '';
     if (hash === '#apps') return 'apps';
@@ -316,7 +317,9 @@ class HeroSection extends HTMLElement {
         let heroData;
         if (page === 'home') heroData = data.home.hero;
         else if (page === 'about') heroData = { title: data.about.title, subtitle: data.about.description, links: getSocials(data).filter(s => s.id === 'github' || s.id === 'linkedin') };
+        else if (page === 'research' && data.research) heroData = { title: data.research.title, subtitle: data.research.description, links: getSocials(data).filter(s => s.id === 'huggingface' || s.id === 'github') };
         const playstoreUrl = (data.brand && data.brand.playstore_url) || '';
+        const appstoreUrl = (data.brand && data.brand.appstore_url) || '';
 
         if (!heroData) return;
 
@@ -334,23 +337,24 @@ class HeroSection extends HTMLElement {
             ` : ''}
             <div class="hero-content" style="position: relative; z-index: 1;">
                 ${heroData.eyebrow ? `<span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>${heroData.eyebrow}</span>` : ''}
-                <h1 ${page === 'about' ? 'style="text-transform: none;"' : ''}>${heroData.title}</h1>
+                <h1 ${page !== 'home' ? 'style="text-transform: none;"' : ''}>${heroData.title}</h1>
                 <p>${heroData.subtitle}</p>
                 <div class="btn-group">
                     ${page === 'home' ? `
                         <a href="#apps" class="btn btn-solid">Explore Apps</a>
-                        <a href="${heroData.github_url}" class="btn btn-outline" target="_blank" rel="noopener">
-                            ${socialIcon('github', rootPath)} GitHub
+                        <a href="${rootPath}pages/research.html" class="btn btn-outline">
+                            <img src="${rootPath}assets/icons/book-open.svg" alt="" aria-hidden="true"> Our Research
                         </a>
                         ${playstoreUrl ? `
                         <a href="${playstoreUrl}" class="btn btn-outline" target="_blank" rel="noopener">
                             <img src="${rootPath}assets/icons/smartphone.svg" alt="" aria-hidden="true"> Google Play
-                        </a>` : `
-                        <span class="btn btn-outline disabled" aria-disabled="true">
-                            <img src="${rootPath}assets/icons/smartphone.svg" alt="" aria-hidden="true"> Google Play &middot; Soon
-                        </span>`}
+                        </a>` : ''}
+                        ${appstoreUrl ? `
+                        <a href="${appstoreUrl}" class="btn btn-outline" target="_blank" rel="noopener">
+                            <img src="${rootPath}assets/icons/smartphone.svg" alt="" aria-hidden="true"> App Store
+                        </a>` : ''}
                     ` : ''}
-                    ${page === 'about' ? heroData.links.map(l => `
+                    ${page !== 'home' && heroData.links ? heroData.links.map(l => `
                         <a href="${l.url}" target="_blank" rel="noopener" class="btn btn-outline">
                             ${socialIcon(l.id, rootPath)} ${l.label}
                         </a>
@@ -637,9 +641,10 @@ class HeroSection extends HTMLElement {
                     "D/AndroidRuntime: Shutting down VM",
                     "I/ActivityManager: START u0 {act=android.intent.action.MAIN}",
                     "E/ActivityThread: Failed to find provider info",
-                    "I/OneDroid: Initializing core open-source modules...",
+                    "I/OneDroid: Loading on-device model (int4, 38MB)...",
+                    "I/NNAPI: Delegate ready. Inference in 11ms",
                     "W/SystemServer: Slow operation: 54ms",
-                    "D/NetworkModule: Connecting to secure endpoints.",
+                    "D/OneDroid: No network needed. Running locally.",
                     "I/WiDroid: Database sync successful. Offline mode.",
                     "D/AudioFlinger: mixer(0xdfa0) thread",
                     "V/RenderThread: Frame rendered in 4.2ms",
@@ -879,6 +884,46 @@ class AboutContent extends HTMLElement {
     }
 }
 
+class ResearchList extends HTMLElement {
+    async connectedCallback() {
+        const rootPath = this.getAttribute('root') || './';
+        const data = await fetchContent(rootPath);
+        const research = data && data.research;
+        if (!research) return;
+        const papers = research.papers || [];
+
+        if (!papers.length) {
+            this.innerHTML = `
+                <div class="section-label">Papers</div>
+                <div class="glass-panel coming-soon">
+                    <p class="coming-soon-title">${research.empty_title || 'Papers coming soon'}</p>
+                    <p class="coming-soon-sub">${research.empty_text || ''}</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Each paper: { title, authors, venue, date, summary, url, pdf, tags[] }
+        this.innerHTML = `
+            <div class="section-label">Papers</div>
+            <div class="research-list">
+                ${papers.map(p => `
+                    <article class="glass-panel research-card">
+                        <p class="research-meta">${[p.venue, p.date].filter(Boolean).join(' &middot; ')}</p>
+                        <h3>${p.url ? `<a href="${p.url}" target="_blank" rel="noopener">${p.title}</a>` : p.title}</h3>
+                        ${p.authors ? `<p class="research-authors">${p.authors}</p>` : ''}
+                        ${p.summary ? `<p class="research-summary">${p.summary}</p>` : ''}
+                        <div class="research-actions">
+                            ${(p.tags || []).map(t => `<span class="pill">${t}</span>`).join('')}
+                            ${p.pdf ? `<a href="${p.pdf}" class="btn btn-outline" target="_blank" rel="noopener"><img src="${rootPath}assets/icons/download.svg" alt="" aria-hidden="true"> PDF</a>` : ''}
+                        </div>
+                    </article>
+                `).join('')}
+            </div>
+        `;
+    }
+}
+
 class ApproachGrid extends HTMLElement {
     async connectedCallback() {
         const rootPath = this.getAttribute('root') || './';
@@ -916,7 +961,7 @@ class SiteFooter extends HTMLElement {
         ];
         const socials = getSocials(data);
         const playstoreUrl = brand.playstore_url || '';
-        const githubUrl = getSocialUrl(data, 'github') || 'https://www.github.com/onedroid';
+        const appstoreUrl = brand.appstore_url || '';
 
         this.innerHTML = `
         <footer class="full-width-footer">
@@ -927,11 +972,11 @@ class SiteFooter extends HTMLElement {
                             <img src="${rootPath}assets/icons/onedroid-icon.png" alt="">
                             <span>${name}</span>
                         </a>
-                        <p class="footer-desc">An independent Android app studio building simple, secure, and genuinely useful apps.</p>
-                        <ul class="footer-models" aria-label="How our apps are offered">
-                            <li><span class="model-dot model-open-source" aria-hidden="true"></span>Open Source</li>
-                            <li><span class="model-dot model-ads" aria-hidden="true"></span>Free with Ads</li>
-                            <li><span class="model-dot model-iap" aria-hidden="true"></span>In-App Purchases</li>
+                        <p class="footer-desc">Research and development in on-device AI for Android and iOS.</p>
+                        <ul class="footer-models" aria-label="Focus">
+                            <li><span class="model-dot model-paid" aria-hidden="true"></span>On-Device AI</li>
+                            <li><span class="model-dot model-open-source" aria-hidden="true"></span>Android</li>
+                            <li><span class="model-dot model-iap" aria-hidden="true"></span>iOS</li>
                         </ul>
                     </div>
                     <nav class="footer-links" aria-label="Footer">
@@ -947,7 +992,9 @@ class SiteFooter extends HTMLElement {
                                 <li>${playstoreUrl
                 ? `<a href="${playstoreUrl}" target="_blank" rel="noopener">Google Play</a>`
                 : `<span class="footer-soon">Google Play <em>Soon</em></span>`}</li>
-                                <li><a href="${githubUrl}" target="_blank" rel="noopener">Open Source on GitHub</a></li>
+                                <li>${appstoreUrl
+                ? `<a href="${appstoreUrl}" target="_blank" rel="noopener">App Store</a>`
+                : `<span class="footer-soon">App Store <em>Soon</em></span>`}</li>
                             </ul>
                         </div>
                         <div class="footer-col footer-col-social">
@@ -984,5 +1031,6 @@ customElements.define('site-nav', SiteNav);
 customElements.define('hero-section', HeroSection);
 customElements.define('project-carousel', ProjectCarousel);
 customElements.define('approach-grid', ApproachGrid);
+customElements.define('research-list', ResearchList);
 customElements.define('about-content', AboutContent);
 customElements.define('site-footer', SiteFooter);

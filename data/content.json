@@ -1,8 +1,9 @@
 {
   "brand": {
     "name": "OneDroid",
-    "tagline": "Intelligent Mobile Innovation",
+    "tagline": "On-Device AI for Mobile",
     "playstore_url": "",
+    "appstore_url": "",
     "socials": [
       { "id": "github", "label": "GitHub", "url": "https://www.github.com/onedroid" },
       { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/company/onedroid" },
@@ -13,73 +14,83 @@
   "navigation": [
     { "id": "home", "label": "Home", "url": "index.html" },
     { "id": "apps", "label": "Apps", "url": "index.html#apps" },
-    { "id": "approach", "label": "How We Build", "url": "index.html#approach" },
+    { "id": "approach", "label": "Focus Areas", "url": "index.html#approach" },
+    { "id": "research", "label": "Research", "url": "pages/research.html" },
     { "id": "about", "label": "About", "url": "pages/about.html" }
   ],
   "home": {
     "hero": {
-      "eyebrow": "Independent App Development Studio",
-      "title": "Simple. Secure. Built Right.",
-      "subtitle": "OneDroid transforms ideas into intelligent mobile experiences. We combine innovative technology, purposeful design, and <span class=\"green\">on-device</span> intelligence to build apps that solve real problems and redefine everyday possibilities.",      
+      "eyebrow": "Mobile AI Research & Development",
+      "title": "On-Device Intelligence for Mobile.",
+      "subtitle": "OneDroid researches and builds compact AI models that run directly on Android and iOS hardware, and ships them inside our own apps. Inference runs on the phone's CPU, GPU, or <span class=\"green\">NPU</span>, so the apps work offline and user data stays on the device.",
       "github_url": "https://www.github.com/onedroid",
       "animation": "logcat",
       "animation_randomize": false
     },
     "approach": [
       {
-        "icon": "assets/icons/code-xml.svg",
-        "title": "Open Source",
-        "text": "Selected apps and libraries are built in the open on GitHub. Read the code, report issues, and contribute.",
-        "tag": "Source on GitHub"
+        "icon": "assets/icons/shapes.svg",
+        "title": "Model Compression",
+        "text": "Quantization, pruning, and distillation to fit capable models into the memory and power budget of a phone with minimal loss in accuracy.",
+        "tag": "Research"
+      },
+      {
+        "icon": "assets/icons/activity.svg",
+        "title": "Mobile Inference",
+        "text": "Runtime work across CPU, GPU, and NPU backends on Android and iOS, measured for latency, memory, and battery use on real devices.",
+        "tag": "Engineering"
       },
       {
         "icon": "assets/icons/smartphone.svg",
-        "title": "Free with Ads",
-        "text": "Many of our apps are free to download and supported by ads, kept unobtrusive so they stay out of your way.",
-        "tag": "Free to download"
+        "title": "Android & iOS Apps",
+        "text": "Native apps that bring this work to users. Each one is built around models that run fully on the device, with no cloud dependency.",
+        "tag": "Product"
       },
       {
-        "icon": "assets/icons/package-open.svg",
-        "title": "In-App Purchases",
-        "text": "Optional upgrades unlock premium features or remove ads. Always clearly priced, never required to get started.",
-        "tag": "Optional upgrades"
-      },
-      {
-        "icon": "assets/icons/shield-check.svg",
-        "title": "Privacy First",
-        "text": "Whatever the model, each app collects only what it needs and explains it plainly in its privacy policy.",
-        "tag": "Every app"
+        "icon": "assets/icons/lock.svg",
+        "title": "Local Processing",
+        "text": "With local inference, photos, audio, and text are processed on the device itself and are not uploaded to our servers.",
+        "tag": "By design"
       }
     ],
     "projects": []
   },
+  "research": {
+    "title": "Research",
+    "description": "Publications and technical reports on efficient machine learning for <span class=\"green\">mobile and edge devices</span>.",
+    "empty_title": "Publications coming soon",
+    "empty_text": "Our first technical reports on model compression and on-device inference are in preparation. They will be listed here, with PDFs, once published.",
+    "papers": []
+  },
   "about": {
     "title": "About OneDroid",
-    "description": "OneDroid is an independent mobile app studio building simple, secure, and genuinely useful Android apps. Some are <span class=\"green\">open source</span>, some are free with ads and in-app purchases.",
+    "description": "OneDroid is a mobile software company working on <span class=\"green\">on-device AI</span>: the research needed to run machine learning models efficiently on phones, and the Android and iOS apps built on it.",
     "sections": [
       {
-        "title": "(01) Who We Are",
+        "title": "(01) Company",
         "content": [
-          "OneDroid is a startup focused on modern Android development. We design, build, and ship apps that solve everyday problems with clean interfaces, solid performance, and careful attention to detail."
+          "OneDroid develops mobile applications for Android and iOS. Our technical focus is on-device AI, where models run locally on the phone instead of on remote servers.",
+          "We work across the full stack, from model selection and optimization to the inference runtime and the app itself, so research results can move directly into products."
         ]
       },
       {
-        "title": "(02) How We Build",
+        "title": "(02) The Problem",
         "content": [
-          "Not every app follows the same model. Some of our projects are fully open source: their code lives on GitHub, where anyone can review it, learn from it, or contribute. Others are free to download and supported by ads, with optional in-app purchases for premium features or an ad-free experience.",
-          "This mix lets us share what we can with the community while earning the revenue that keeps a small studio sustainable, so our apps stay maintained, updated, and supported for the long term."
+          "Most AI features on phones today depend on a cloud backend. That adds network latency, fails without a connection, and requires user data to leave the device.",
+          "Modern phones ship with capable neural processors, but running large models on them is still hard. Memory is limited, sustained load leads to thermal throttling, and energy use has to stay low. These constraints are what our research targets."
         ]
       },
       {
-        "title": "(03) Our Promise",
+        "title": "(03) Research Focus",
         "content": [
-          "Whatever the business model, the standard stays the same: apps that respect your time and your device. Ads are kept unobtrusive, purchases are optional and clearly priced, and each app collects only what it needs, explained plainly in its privacy policy."
+          "Current work covers model quantization and compression, efficient inference on mobile NPUs and GPUs, and evaluation of accuracy, latency, and memory across a range of consumer devices, from flagship to entry-level hardware.",
+          "Papers and technical reports will be published on our <a href=\"research.html\">Research</a> page."
         ]
       },
       {
         "title": "(04) Founder",
         "content": [
-          "OneDroid was founded and is led by <span class=\"green\">Tawhid Monowar</span>, who drives the product vision and engineering. He designs, builds, and maintains the apps, from the first line of code to every release on Google Play."
+          "OneDroid was founded by <span class=\"green\">Tawhid Monowar</span>, a mobile software engineer who leads the company's research direction and product development."
         ]
       }
     ]
