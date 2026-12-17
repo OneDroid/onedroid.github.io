@@ -3,51 +3,45 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Publications and technical reports from OneDroid on efficient machine learning for mobile and edge devices.">
-    <meta property="og:title" content="Research | OneDroid">
-    <meta property="og:description" content="Publications and technical reports from OneDroid on efficient machine learning for mobile and edge devices.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://onedroid.github.io/pages/research.html">
-    <meta property="og:image" content="https://onedroid.github.io/assets/icons/favicon_dark/android-chrome-512x512.png">
-    <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Research | OneDroid">
-    <meta name="twitter:description" content="Publications and technical reports from OneDroid on efficient machine learning for mobile and edge devices.">
-    <meta name="twitter:image" content="https://onedroid.github.io/assets/icons/favicon_dark/android-chrome-512x512.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Research | OneDroid</title>
+    <meta name="description" content="How OneDroid makes AI models small and fast enough to run on ordinary phones.">
+    <link rel="canonical" href="https://www.onedroid.org/pages/research.html">
+    <meta property="og:title" content="Research | OneDroid">
+    <meta property="og:description" content="How OneDroid makes AI models small and fast enough to run on ordinary phones.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.onedroid.org/pages/research.html">
+    <meta property="og:image" content="https://www.onedroid.org/assets/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#F4F7FB" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0A111E" media="(prefers-color-scheme: dark)">
 
-    <link rel="stylesheet" href="../assets/css/global.css?v=7">
-    <!-- Favicon: Adaptive SVG with prefers-color-scheme support + dynamic PNG sync via components.js -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon_dark/favicon-32x32.png">
     <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon_light/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/icons/favicon_light/favicon-16x16.png">
     <link rel="apple-touch-icon" href="../assets/icons/favicon_light/apple-touch-icon.png">
     <link rel="manifest" href="../assets/icons/favicon_light/site.webmanifest">
-    <link rel="shortcut icon" href="../assets/icons/favicon_light/favicon.ico">
-    <meta name="theme-color" content="#010409" media="(prefers-color-scheme: dark)">
-    <meta name="theme-color" content="#010409" media="(prefers-color-scheme: light)">
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Roboto+Mono:wght@400;500;700&display=swap"
-        rel="stylesheet">
-    <script src="../assets/js/components.js?v=7" defer></script>
+    <link rel="preload" href="../assets/fonts/onest-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/css/global.css?v=8">
+    <script type="module" src="../assets/js/components.js?v=8"></script>
 </head>
 
-<body>
-    <div class="preloader" id="preloader" aria-hidden="true">
-        <div class="preloader-ring"><span>Loading</span></div>
-    </div>
-    <noscript><style>.preloader { display: none; }</style></noscript>
-
-    <site-nav root="../"></site-nav>
-
-    <div class="container main-content">
-        <hero-section root="../" page="research"></hero-section>
-
-        <research-list root="../"></research-list>
-    </div>
-
-    <site-footer root="../"></site-footer>
+<body data-root="../" data-page="research">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" id="site-header"></header>
+    <main id="main" tabindex="-1">
+        <noscript>
+            <div class="wrap page-head">
+                <h1>Research</h1>
+                <p class="lead">How OneDroid makes AI models small and fast enough to run on ordinary phones.</p>
+                <p>This site needs JavaScript to show the rest. You can also find us on <a href="https://github.com/OneDroid">GitHub</a>.</p>
+            </div>
+        </noscript>
+    </main>
+    <footer class="site-footer" id="site-footer"></footer>
 </body>
 
 </html>

@@ -1,98 +1,165 @@
 {
   "brand": {
     "name": "OneDroid",
-    "tagline": "On-Device AI for Mobile",
+    "email": "onedroid@duck.com",
+    "footer": "Mobile apps and games with AI that runs on your phone.",
     "playstore_url": "",
     "appstore_url": "",
     "socials": [
-      { "id": "github", "label": "GitHub", "url": "https://www.github.com/onedroid" },
-      { "id": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/company/onedroid" },
-      { "id": "youtube", "label": "YouTube", "url": "https://www.youtube.com/@one-droid" },
-      { "id": "huggingface", "label": "Hugging Face", "url": "https://huggingface.co/one-droid" }
+      { "label": "GitHub", "url": "https://github.com/OneDroid" },
+      { "label": "Hugging Face", "url": "https://huggingface.co/one-droid" },
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/company/onedroid" },
+      { "label": "YouTube", "url": "https://www.youtube.com/@one-droid" }
     ]
   },
   "navigation": [
-    { "id": "home", "label": "Home", "url": "index.html" },
-    { "id": "apps", "label": "Apps", "url": "index.html#apps" },
-    { "id": "approach", "label": "Focus Areas", "url": "index.html#approach" },
-    { "id": "research", "label": "Research", "url": "pages/research.html" },
-    { "id": "about", "label": "About", "url": "pages/about.html" }
+    { "label": "Our work", "url": "index.html#work" },
+    { "label": "Research", "url": "pages/research.html" },
+    { "label": "About", "url": "pages/about.html" },
+    { "label": "Contact", "url": "index.html#contact" }
   ],
   "home": {
     "hero": {
-      "eyebrow": "Mobile AI Research & Development",
-      "title": "On-Device Intelligence for Mobile.",
-      "subtitle": "OneDroid researches and builds compact AI models that run directly on Android and iOS hardware, and ships them inside our own apps. Inference runs on the phone's CPU, GPU, or <span class=\"green\">NPU</span>, so the apps work offline and user data stays on the device.",
-      "github_url": "https://www.github.com/onedroid",
-      "animation": "logcat",
-      "animation_randomize": false
+      "title": "AI that runs on your phone",
+      "text": "OneDroid builds mobile apps and games with the AI inside them. It works without a signal, and your photos and messages stay with you.",
+      "primary": { "label": "See our work", "url": "#work" },
+      "secondary": { "label": "Try the demo", "url": "#demo" }
     },
-    "approach": [
-      {
-        "icon": "assets/icons/shapes.svg",
-        "title": "Model Compression",
-        "text": "Quantization, pruning, and distillation to fit capable models into the memory and power budget of a phone with minimal loss in accuracy.",
-        "tag": "Research"
+    "demo": {
+      "note": "Draw a digit in the ring. The model reading it is running in this page, so your drawing isn't sent anywhere. Turn off your Wi-Fi and it keeps working.",
+      "accuracy": { "8": "98.5%", "4": "96.6%", "2": "46.3%" }
+    },
+    "work": {
+      "title": "Our work",
+      "text": "Everything here is open source. The first apps with our own AI models in them are still being built.",
+      "featured": {
+        "title": "RadioWave",
+        "text": "Internet radio from around the world. Browse more than 50,000 stations, search by country or language, save the ones you like, and see what song is playing.",
+        "meta": "Android. The iPhone version is in early access.",
+        "images": [
+          { "src": "assets/img/radiowave-home.webp", "alt": "RadioWave home screen with saved and recently updated stations" },
+          { "src": "assets/img/radiowave-player.webp", "alt": "RadioWave player showing a spinning record and playback controls" }
+        ],
+        "links": [
+          { "label": "Get it on F-Droid", "url": "https://f-droid.org/en/packages/org.onedroid.radiowave/" },
+          { "label": "View the code", "url": "https://github.com/OneDroid/RadioWave" }
+        ]
       },
-      {
-        "icon": "assets/icons/activity.svg",
-        "title": "Mobile Inference",
-        "text": "Runtime work across CPU, GPU, and NPU backends on Android and iOS, measured for latency, memory, and battery use on real devices.",
-        "tag": "Engineering"
-      },
-      {
-        "icon": "assets/icons/smartphone.svg",
-        "title": "Android & iOS Apps",
-        "text": "Native apps that bring this work to users. Each one is built around models that run fully on the device, with no cloud dependency.",
-        "tag": "Product"
-      },
-      {
-        "icon": "assets/icons/lock.svg",
-        "title": "Local Processing",
-        "text": "With local inference, photos, audio, and text are processed on the device itself and are not uploaded to our servers.",
-        "tag": "By design"
+      "projects": [
+        {
+          "title": "Pngine",
+          "text": "Shrinks PNG images on the device. It's a Kotlin library with no dependencies, and it runs on Android, iOS, desktop and the web.",
+          "meta": "Library for developers",
+          "link": { "label": "Read the docs", "url": "https://www.onedroid.org/pngine/" }
+        },
+        {
+          "title": "DroidPage",
+          "text": "Makes a landing page for your app. Pick a theme, fill in a form and download a site you can host anywhere.",
+          "meta": "Free web tool",
+          "link": { "label": "Open DroidPage", "url": "https://www.onedroid.org/DroidPage/" }
+        },
+        {
+          "title": "GreedyCoder",
+          "text": "An offline companion for people who practise coding problems.",
+          "meta": "Source code only",
+          "link": { "label": "View the code", "url": "https://github.com/OneDroid/GreedyCoder" }
+        }
+      ]
+    },
+    "approach": {
+      "title": "Making a model fit",
+      "text": "A phone has limited memory, a small battery and no fan. We shrink models until they fit, then test them on real phones, including cheap ones.",
+      "steps": [
+        {
+          "title": "Make it smaller",
+          "text": "We store the model's numbers with fewer bits, cut the parts it doesn't use, and train small models to copy bigger ones."
+        },
+        {
+          "title": "Pick the right chip",
+          "text": "Most phones have a CPU and a GPU, and newer ones add an NPU built for AI. We measure speed, memory and battery use on each."
+        },
+        {
+          "title": "Put it in an app",
+          "text": "We write the app too, so the model gets tested where people will use it."
+        }
+      ],
+      "chart": {
+        "title": "What shrinking costs",
+        "text": "These are the three versions of the digit model from the top of this page, tested on 10,000 handwritten digits it had never seen.",
+        "rows": [
+          { "label": "8-bit", "size": "51 KB", "accuracy": 98.5 },
+          { "label": "4-bit", "size": "26 KB", "accuracy": 96.6 },
+          { "label": "2-bit", "size": "13 KB", "accuracy": 46.3 }
+        ],
+        "after": "Halving the size costs about 2 points. Halving it again breaks the model. Closing that gap is what our research is about."
       }
-    ],
-    "projects": []
+    },
+    "contact": {
+      "title": "Write to us",
+      "text": "Have an app in mind, or a model that's too big for a phone? Tell us what you're trying to do."
+    }
   },
   "research": {
     "title": "Research",
-    "description": "Publications and technical reports on efficient machine learning for <span class=\"green\">mobile and edge devices</span>.",
-    "empty_title": "Publications coming soon",
-    "empty_text": "Our first technical reports on model compression and on-device inference are in preparation. They will be listed here, with PDFs, once published.",
+    "description": "We study how to run useful AI models on ordinary phones.",
+    "questions_title": "What we're working on",
+    "questions": [
+      {
+        "title": "How small can a model get?",
+        "text": "Storing a model's numbers with fewer bits saves memory, until it starts getting things wrong. We look for ways to push that point further."
+      },
+      {
+        "title": "Which chip should it run on?",
+        "text": "The same model can be quick on one phone's NPU and slow on another's. We compare CPU, GPU and NPU on Android and iOS."
+      },
+      {
+        "title": "Does it hold up on a cheap phone?",
+        "text": "We measure accuracy, speed and memory on entry-level phones as well as flagships."
+      }
+    ],
+    "papers_title": "Papers",
+    "empty_text": "We haven't published any papers yet. Our first reports, on shrinking models and running them on phones, are being written. They'll be here as PDFs when they're ready.",
+    "empty_links": [
+      { "label": "Hugging Face", "url": "https://huggingface.co/one-droid" },
+      { "label": "GitHub", "url": "https://github.com/OneDroid" }
+    ],
     "papers": []
   },
   "about": {
-    "title": "About OneDroid",
-    "description": "OneDroid is a mobile software company working on <span class=\"green\">on-device AI</span>: the research needed to run machine learning models efficiently on phones, and the Android and iOS apps built on it.",
+    "title": "We build AI that fits on a phone",
+    "description": "OneDroid is a startup making apps and games for Android and iPhone. Our specialty is on-device AI, which means the model runs on the phone itself.",
     "sections": [
       {
-        "title": "(01) Company",
+        "title": "Why on the phone",
         "content": [
-          "OneDroid develops mobile applications for Android and iOS. Our technical focus is on-device AI, where models run locally on the phone instead of on remote servers.",
-          "We work across the full stack, from model selection and optimization to the inference runtime and the app itself, so research results can move directly into products."
+          "Most AI features send your data to a server and wait for an answer. That's slow on a weak signal and useless on a plane, and it means your photos and messages leave your phone.",
+          "When the model is on the phone, it answers without a connection and there's nothing to upload."
         ]
       },
       {
-        "title": "(02) The Problem",
+        "title": "Why it's hard",
         "content": [
-          "Most AI features on phones today depend on a cloud backend. That adds network latency, fails without a connection, and requires user data to leave the device.",
-          "Modern phones ship with capable neural processors, but running large models on them is still hard. Memory is limited, sustained load leads to thermal throttling, and energy use has to stay low. These constraints are what our research targets."
+          "Big models need more memory than a phone has. Run one for a few minutes and the phone heats up, slows down and eats its battery.",
+          "So most of our research goes into making models smaller and faster while keeping them accurate. We write the apps as well, so what we learn goes straight into something people can use."
         ]
       },
       {
-        "title": "(03) Research Focus",
+        "title": "Open source",
         "content": [
-          "Current work covers model quantization and compression, efficient inference on mobile NPUs and GPUs, and evaluation of accuracy, latency, and memory across a range of consumer devices, from flagship to entry-level hardware.",
-          "Papers and technical reports will be published on our <a href=\"research.html\">Research</a> page."
+          "RadioWave, Pngine, DroidPage and GreedyCoder are all open source. You can read the code, report a bug or send a fix on <a href=\"https://github.com/OneDroid\">GitHub</a>."
         ]
       },
       {
-        "title": "(04) Founder",
+        "title": "Who runs it",
         "content": [
-          "OneDroid was founded by <span class=\"green\">Tawhid Monowar</span>, a mobile software engineer who leads the company's research direction and product development."
+          "Tawhid Monowar, a mobile software engineer, founded OneDroid and leads both the research and the apps."
         ]
       }
     ]
+  },
+  "not_found": {
+    "title": "This page doesn't exist",
+    "text": "The link may be old, or the address may have a typo.",
+    "link": { "label": "Go to the home page", "url": "index.html" }
   }
 }
