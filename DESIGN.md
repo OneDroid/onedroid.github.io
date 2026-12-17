@@ -1,74 +1,59 @@
 # OneDroid design system
 
-Direction: a plain, bright product site built around the blue "O" in the logo.
-The page proves the on-device claim by running a small model in the browser,
-so everything around that demo stays quiet.
+Direction: colorful rounded tiles on a plain page, like a shelf of toys. Friendly
+enough for games, with a working AI in the middle of it. The owner picked this
+look over two others on 17 December 2026.
 
 ## Color
 
-Pages use the token names, never raw values. Both themes follow the OS setting.
+Pages use the token names, never raw values.
 
 | Token | Light | Dark | Role |
 |---|---|---|---|
-| `--bg` | `#F4F7FB` | `#0A111E` | Page background |
-| `--surface` | `#FFFFFF` | `#131D2E` | Demo panel, menus, screenshots |
-| `--surface-2` | `#E6EDF6` | `#1B2840` | Alternate bands, pressed states |
-| `--ink` | `#0B1526` | `#EEF3FA` | Headings and body text |
-| `--muted` | `#4C5A70` | `#9DABC0` | Secondary text |
-| `--line` | `#D3DDE9` | `#26344B` | Decorative dividers |
-| `--line-strong` | `#7C8BA1` | `#5F7089` | Input and control borders (3:1) |
-| `--brand` | `#1180FF` | `#1180FF` | Logo blue. Graphics and large shapes only, not small text |
-| `--action` | `#0A5FD0` | `#6FB1FF` | Buttons, links, focus ring |
-| `--on-action` | `#FFFFFF` | `#0A111E` | Text on `--action` |
+| `--page` | `#FFFFFF` | `#17130F` | Page background |
+| `--text` | `#17130F` | `#FBF6F0` | Text on the page |
+| `--muted` | `#5C544C` | `#BDB2A6` | Secondary text on the page |
+| `--line` | `#E4DED7` | `#3A332C` | Dividers |
+| `--hover` | `#F3EFEA` | `#2B2520` | Navigation hover |
+| `--dark-tile` | `#17130F` | `#2B2520` | The one dark tile, for the chart |
 
-Body, muted and action text all pass 4.5:1 on `--bg` in both themes.
+Tile colors are the same in both themes and always carry `--ink` (`#17130F`) text:
+`--pink` `#FFD2E1`, `--yellow` `#FFDD55`, `--blue` `#A9D2FF`, `--green` `#B5EBBD`,
+`--peach` `#FFC39B`, `--lilac` `#DCD0FF`.
+
+- Neighboring tiles never share a color. Yellow on the home page belongs to the demo.
+- `--answer` `#0B5AD6` is for the digit the AI reads and nothing else.
+- Buttons and links on tiles are ink, not a color.
 
 ## Typography
 
-One family: Onest, weights 400, 500 and 700. Fallback: `system-ui, sans-serif`.
-There is no monospace face except for real code or file sizes in the demo.
+One family: Lexend, weights 400, 500 and 700. Fallback: `system-ui, sans-serif`.
+Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
+`--text-*` tokens in `global.css`. Body text is 17px and lines stay under 62 characters.
 
-| Token | Size | Line height | Use |
-|---|---|---|---|
-| `--text-hero` | `clamp(2.5rem, 7vw, 5rem)` | 1.02 | Home h1 |
-| `--text-h1` | `clamp(2.25rem, 5vw, 3.5rem)` | 1.08 | Inner page h1 |
-| `--text-h2` | `clamp(1.75rem, 3.5vw, 2.5rem)` | 1.15 | Section headings |
-| `--text-h3` | `1.25rem` | 1.3 | Item headings |
-| `--text-lead` | `clamp(1.125rem, 1.6vw, 1.3rem)` | 1.5 | Intro paragraphs |
-| `--text-body` | `1.0625rem` | 1.6 | Body |
-| `--text-small` | `0.9375rem` | 1.5 | Captions, footer |
+## Shape and layout
 
-Headings are sentence case, weight 700, tracking -0.02em. Lines stay under 68 characters.
-
-## Spacing and layout
-
-4px base: 4, 8, 12, 16, 24, 32, 48, 64, 96. Sections are `clamp(64px, 10vw, 128px)` apart.
-Content is at most 1160px wide with a 20px gutter on phones and 32px above.
-Breakpoints: 640px and 960px. Text is left-aligned.
-
-## Shape and depth
-
-- Radius: 10px for controls, 20px for the demo panel and screenshots.
-- No shadows. Surfaces separate by color and a 1px line.
-- The logo ring, a circle with a gap on the left, is the only decorative motif.
+- Tile radius 28px on phones, 36px on tablets, 44px on desktop. Padding 24, 32 and 44px.
+- Gaps between tiles are 12px on phones and 16px above. The page edge uses 12 and 24px.
+- Tiles on a row have different widths, so they don't read as a row of identical cards.
+- Content is at most 1240px wide. Breakpoints: 640, 720, 800, 960 and 1100px.
+- No shadows, no gradients, no borders on tiles.
 
 ## Components
 
-- Primary button: `--action` fill. Secondary: 1px `--line-strong` border. Quiet: underlined link.
-- Every control is at least 44px tall, with hover, active, disabled and a 3px `--action` focus ring.
-- Projects are rows of different weight: the lead app gets a screenshot, the rest are a compact list. No grid of identical cards.
-- Navigation is a plain bar, with a menu button below 640px.
+- Buttons are pills, 50px tall. Primary is ink with white text, secondary is a 2px ink outline.
+- Every control is at least 44px tall, except footer links on desktop, with a 3px focus ring.
+- The drawing ring copies the logo: a circle with a gap where the answer appears.
 
-## Imagery and icons
+## Imagery
 
-Real screenshots and real app icons only. No stock photos or generated art.
-Icons are the existing Lucide SVGs, used only where they identify a control.
+Real screenshots only. No stock photos, generated art or emoji.
+
+## Voice
+
+Short sentences, spoken out loud. Questions are fine as headings. Say "AI" first
+and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-Only in response to input. All of it stops under `prefers-reduced-motion`.
-
-## Avoid
-
-Terminal green, falling code, preloaders, gradient text, glass panels, numbered
-section labels, small labels above headings.
+Only in response to input, and scrolling stops being smooth under `prefers-reduced-motion`.

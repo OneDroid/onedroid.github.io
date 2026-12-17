@@ -57,10 +57,6 @@ export function quantize(model, bits) {
     return model.map((layer) => quantizeLayer(layer, bits));
 }
 
-// Bytes needed to store the model at this precision, including scales and biases.
-export function sizeInBytes(model, bits) {
-    return model.reduce((sum, l) => sum + (l.weights.length * bits) / 8 + l.rows * 8, 0);
-}
 
 function runLayer({ rows, cols, scale, bias, weights }, input) {
     const out = new Float32Array(rows);

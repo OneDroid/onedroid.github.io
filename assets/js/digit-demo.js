@@ -1,6 +1,6 @@
 // The drawing pad on the home page: turns strokes into a 28x28 image and reads it.
 
-import { parseModel, quantize, predict, sizeInBytes, PRECISIONS } from './digit-model.js';
+import { parseModel, quantize, predict, PRECISIONS } from './digit-model.js';
 
 // Example digits as SVG paths on a 100x100 grid.
 const EXAMPLES = [
@@ -80,24 +80,24 @@ function strokesToPixels(strokes, scratch) {
     return draw(GRID / 2 - mx / mass, GRID / 2 - my / mass);
 }
 
-export async function startDemo(el, modelUrl, accuracy) {
+export async function startDemo(el, modelUrl, descriptions) {
     const canvas = el.querySelector('canvas');
     const answer = el.querySelector('.ring-answer');
     const result = el.querySelector('.demo-result');
-    const sizeLine = el.querySelector('.demo-size');
+    const versionSize = el.querySelector('.version-size');
+    const versionText = el.querySelector('.version-text');
     const scratch = document.createElement('canvas');
     scratch.width = scratch.height = GRID * OVERSAMPLE;
 
-    let model;
     const versions = {};
     try {
         const response = await fetch(modelUrl);
         if (!response.ok) throw new Error(`Model returned ${response.status}`);
-        model = parseModel(await response.arrayBuffer());
+        const model = parseModel(await response.arrayBuffer());
         for (const bits of PRECISIONS) versions[bits] = quantize(model, bits);
     } catch (error) {
         console.error(error);
-        result.textContent = "The demo didn't load. Reload the page to try again.";
+        result.textContent = "The AI didn't load. Reload the page to try again.";
         el.classList.add('demo-failed');
         return;
     }
@@ -125,19 +125,19 @@ export async function startDemo(el, modelUrl, accuracy) {
     function read() {
         if (!strokes.length) {
             answer.textContent = '';
-            result.textContent = 'Draw a digit from 0 to 9';
+            result.textContent = 'Anything from 0 to 9';
             return;
         }
         const { digit, probabilities } = predict(versions[bits], strokesToPixels(strokes, scratch));
         const sure = Math.min(99, Math.round(probabilities[digit] * 100));
         answer.textContent = digit;
-        const reading = sure >= 60 ? `That's a ${digit}. ${sure}% sure.` : `Maybe a ${digit}? Only ${sure}% sure.`;
-        result.textContent = isExample ? `${reading} Now draw your own.` : reading;
+        const reading = sure >= 60 ? `It's a ${digit}! ${sure}% sure.` : `Hmm, maybe a ${digit}? ${sure}% sure.`;
+        result.textContent = isExample ? `${reading} Your turn.` : reading;
     }
 
     function describeVersion() {
-        const kb = Math.round(sizeInBytes(model, bits) / 1000);
-        sizeLine.textContent = `This ${bits}-bit version is ${kb} KB. It read ${accuracy[bits]} of 10,000 test digits correctly.`;
+        versionSize.textContent = descriptions[bits].size;
+        versionText.textContent = descriptions[bits].text;
     }
 
     function showExample() {
@@ -193,8 +193,6 @@ export async function startDemo(el, modelUrl, accuracy) {
     });
 
     new ResizeObserver(paint).observe(canvas);
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint);
 
-    describeVersion();
     showExample();
 }

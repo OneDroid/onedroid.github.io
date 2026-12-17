@@ -2,7 +2,7 @@
   "brand": {
     "name": "OneDroid",
     "email": "onedroid@duck.com",
-    "footer": "Mobile apps and games with AI that runs on your phone.",
+    "footer": "Apps and games with the AI built in.",
     "playstore_url": "",
     "appstore_url": "",
     "socials": [
@@ -20,105 +20,106 @@
   ],
   "home": {
     "hero": {
-      "title": "AI that runs on your phone",
-      "text": "OneDroid builds mobile apps and games with the AI inside them. It works without a signal, and your photos and messages stay with you.",
+      "title": "Let your phone do the thinking",
+      "text": "We make apps and games with the AI built in. It works on a plane or in a tunnel, and what you type or snap stays on your phone.",
       "primary": { "label": "See our work", "url": "#work" },
-      "secondary": { "label": "Try the demo", "url": "#demo" }
+      "secondary": { "label": "Say hello", "url": "#contact" }
     },
     "demo": {
-      "note": "Draw a digit in the ring. The model reading it is running in this page, so your drawing isn't sent anywhere. Turn off your Wi-Fi and it keeps working.",
-      "accuracy": { "8": "98.5%", "4": "96.6%", "2": "46.3%" }
+      "title": "Draw a digit",
+      "note": "The AI is running right here in this page. Turn off your Wi-Fi and try again.",
+      "versions": {
+        "8": { "size": "51 KB", "text": "That's the whole AI. It reads 98.5% of digits right." },
+        "4": { "size": "26 KB", "text": "Half the size, and it still reads 96.6% of digits right." },
+        "2": { "size": "13 KB", "text": "Too small. Now it gets more than half of them wrong." }
+      }
     },
     "work": {
-      "title": "Our work",
-      "text": "Everything here is open source. The first apps with our own AI models in them are still being built.",
+      "title": "Things we've made",
+      "text": "All open source. Apps with our own AI in them are on the way.",
       "featured": {
         "title": "RadioWave",
-        "text": "Internet radio from around the world. Browse more than 50,000 stations, search by country or language, save the ones you like, and see what song is playing.",
-        "meta": "Android. The iPhone version is in early access.",
+        "text": "More than 50,000 radio stations in one app. Tune in to another country, save the ones you love and see what song is on.",
+        "meta": "For Android. The iPhone version is in early access.",
         "images": [
           { "src": "assets/img/radiowave-home.webp", "alt": "RadioWave home screen with saved and recently updated stations" },
           { "src": "assets/img/radiowave-player.webp", "alt": "RadioWave player showing a spinning record and playback controls" }
         ],
         "links": [
           { "label": "Get it on F-Droid", "url": "https://f-droid.org/en/packages/org.onedroid.radiowave/" },
-          { "label": "View the code", "url": "https://github.com/OneDroid/RadioWave" }
+          { "label": "See the code", "url": "https://github.com/OneDroid/RadioWave" }
         ]
       },
       "projects": [
         {
+          "title": "DroidPage",
+          "text": "Made an app? Pick a theme, fill in a form and download a web page for it.",
+          "link": { "label": "Make a page", "url": "https://www.onedroid.org/DroidPage/" }
+        },
+        {
           "title": "Pngine",
-          "text": "Shrinks PNG images on the device. It's a Kotlin library with no dependencies, and it runs on Android, iOS, desktop and the web.",
-          "meta": "Library for developers",
+          "text": "Makes PNG files smaller, right on the device. For Kotlin developers.",
           "link": { "label": "Read the docs", "url": "https://www.onedroid.org/pngine/" }
         },
         {
-          "title": "DroidPage",
-          "text": "Makes a landing page for your app. Pick a theme, fill in a form and download a site you can host anywhere.",
-          "meta": "Free web tool",
-          "link": { "label": "Open DroidPage", "url": "https://www.onedroid.org/DroidPage/" }
-        },
-        {
           "title": "GreedyCoder",
-          "text": "An offline companion for people who practise coding problems.",
-          "meta": "Source code only",
-          "link": { "label": "View the code", "url": "https://github.com/OneDroid/GreedyCoder" }
+          "text": "Coding problems you can practise offline.",
+          "link": { "label": "See the code", "url": "https://github.com/OneDroid/GreedyCoder" }
         }
       ]
     },
     "approach": {
-      "title": "Making a model fit",
-      "text": "A phone has limited memory, a small battery and no fan. We shrink models until they fit, then test them on real phones, including cheap ones.",
+      "title": "How do you fit AI on a phone?",
+      "text": "Carefully. A phone has little memory, a small battery and no fan.",
       "steps": [
         {
-          "title": "Make it smaller",
-          "text": "We store the model's numbers with fewer bits, cut the parts it doesn't use, and train small models to copy bigger ones."
+          "title": "Squeeze it",
+          "text": "We store the model's numbers with fewer bits, drop the parts it doesn't use, and teach small models to copy big ones."
         },
         {
-          "title": "Pick the right chip",
-          "text": "Most phones have a CPU and a GPU, and newer ones add an NPU built for AI. We measure speed, memory and battery use on each."
+          "title": "Find the right chip",
+          "text": "Your phone has a few. We time the model on each one and watch what it does to the battery."
         },
         {
-          "title": "Put it in an app",
-          "text": "We write the app too, so the model gets tested where people will use it."
+          "title": "Try it for real",
+          "text": "We run it on real phones, including cheap ones, inside a real app."
         }
       ],
       "chart": {
-        "title": "What shrinking costs",
-        "text": "These are the three versions of the digit model from the top of this page, tested on 10,000 handwritten digits it had never seen.",
+        "title": "Squeeze too hard and it breaks",
+        "text": "Here's the digit AI from the top of this page at three sizes. We tested each on 10,000 digits it had never seen.",
         "rows": [
           { "label": "8-bit", "size": "51 KB", "accuracy": 98.5 },
           { "label": "4-bit", "size": "26 KB", "accuracy": 96.6 },
           { "label": "2-bit", "size": "13 KB", "accuracy": 46.3 }
         ],
-        "after": "Halving the size costs about 2 points. Halving it again breaks the model. Closing that gap is what our research is about."
+        "after": "Our research is about making that last bar longer."
       }
     },
     "contact": {
-      "title": "Write to us",
-      "text": "Have an app in mind, or a model that's too big for a phone? Tell us what you're trying to do."
+      "title": "Got an idea?",
+      "text": "An app, a game, or an AI model that's too big for a phone. Tell us about it."
     }
   },
   "research": {
-    "title": "Research",
-    "description": "We study how to run useful AI models on ordinary phones.",
-    "questions_title": "What we're working on",
+    "title": "Small AI, ordinary phones",
+    "description": "We want useful AI to run on the phone you already have. These are the questions we're working on.",
     "questions": [
       {
-        "title": "How small can a model get?",
-        "text": "Storing a model's numbers with fewer bits saves memory, until it starts getting things wrong. We look for ways to push that point further."
+        "title": "How small can it get?",
+        "text": "Fewer bits means less memory, until the model starts getting things wrong. We're trying to push that point further."
       },
       {
-        "title": "Which chip should it run on?",
-        "text": "The same model can be quick on one phone's NPU and slow on another's. We compare CPU, GPU and NPU on Android and iOS."
+        "title": "Which chip is best?",
+        "text": "A model can fly on one phone's NPU and crawl on another's. We compare CPU, GPU and NPU on Android and iOS."
       },
       {
-        "title": "Does it hold up on a cheap phone?",
-        "text": "We measure accuracy, speed and memory on entry-level phones as well as flagships."
+        "title": "Does it work on a cheap phone?",
+        "text": "We check accuracy, speed and memory on entry-level phones as well as flagships."
       }
     ],
     "papers_title": "Papers",
-    "empty_text": "We haven't published any papers yet. Our first reports, on shrinking models and running them on phones, are being written. They'll be here as PDFs when they're ready.",
+    "empty_text": "None yet. We're writing our first reports now, and they'll be here as PDFs when they're ready.",
     "empty_links": [
       { "label": "Hugging Face", "url": "https://huggingface.co/one-droid" },
       { "label": "GitHub", "url": "https://github.com/OneDroid" }
@@ -126,40 +127,39 @@
     "papers": []
   },
   "about": {
-    "title": "We build AI that fits on a phone",
-    "description": "OneDroid is a startup making apps and games for Android and iPhone. Our specialty is on-device AI, which means the model runs on the phone itself.",
+    "title": "Hi, we're OneDroid",
+    "description": "We're a startup that makes apps and games for Android and iPhone. Our thing is AI that runs on the phone itself.",
     "sections": [
       {
-        "title": "Why on the phone",
+        "title": "Why on the phone?",
         "content": [
-          "Most AI features send your data to a server and wait for an answer. That's slow on a weak signal and useless on a plane, and it means your photos and messages leave your phone.",
-          "When the model is on the phone, it answers without a connection and there's nothing to upload."
+          "Most AI apps send your stuff to a server and wait for an answer. No signal, no answer. And your photos and messages have left your phone.",
+          "Put the AI on the phone and it answers anywhere, with nothing to upload."
         ]
       },
       {
-        "title": "Why it's hard",
+        "title": "What's the catch?",
         "content": [
-          "Big models need more memory than a phone has. Run one for a few minutes and the phone heats up, slows down and eats its battery.",
-          "So most of our research goes into making models smaller and faster while keeping them accurate. We write the apps as well, so what we learn goes straight into something people can use."
+          "Big models don't fit. The ones that nearly fit heat up the phone and eat the battery. So we spend a lot of our time making them smaller and faster."
         ]
       },
       {
-        "title": "Open source",
+        "title": "Can I see the code?",
         "content": [
-          "RadioWave, Pngine, DroidPage and GreedyCoder are all open source. You can read the code, report a bug or send a fix on <a href=\"https://github.com/OneDroid\">GitHub</a>."
+          "Yes. RadioWave, Pngine, DroidPage and GreedyCoder are all on <a href=\"https://github.com/OneDroid\">GitHub</a>. Report a bug or send us a fix."
         ]
       },
       {
-        "title": "Who runs it",
+        "title": "Who's behind it?",
         "content": [
-          "Tawhid Monowar, a mobile software engineer, founded OneDroid and leads both the research and the apps."
+          "Tawhid Monowar, a mobile software engineer, started OneDroid and leads the research and the apps."
         ]
       }
     ]
   },
   "not_found": {
-    "title": "This page doesn't exist",
-    "text": "The link may be old, or the address may have a typo.",
+    "title": "Nothing here",
+    "text": "That link is old or has a typo in it.",
     "link": { "label": "Go to the home page", "url": "index.html" }
   }
 }

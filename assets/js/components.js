@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '8';
+const VERSION = '9';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -85,118 +85,127 @@ function renderFooter({ brand, navigation }) {
 function homePage({ home, brand }) {
     const { hero, demo, work, approach, contact } = home;
     const { featured } = work;
+    const projectColors = ['peach', 'green', 'lilac'];
     return `
-    <section class="wrap hero">
-        <div class="hero-copy">
+    <div class="wrap hero" id="demo">
+        <section class="tile pink hero-copy">
             <h1>${hero.title}</h1>
-            <p class="lead">${hero.text}</p>
-            <div class="actions">
-                ${link(hero.primary, 'button')}
-                ${link(hero.secondary, 'button button-secondary')}
+            <div>
+                <p class="lead">${hero.text}</p>
+                <div class="actions">
+                    ${link(hero.primary, 'button')}
+                    ${link(hero.secondary, 'button button-secondary')}
+                </div>
             </div>
-        </div>
-        <div class="demo" id="demo">
+        </section>
+        <section class="tile yellow demo" aria-labelledby="demo-title">
+            <h2 id="demo-title">${demo.title}</h2>
             <div class="ring">
                 <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M75 154A218 218 0 1 1 64 319"/></svg>
                 <span class="ring-answer" aria-hidden="true"></span>
                 <canvas role="img" aria-label="Drawing area. Draw a digit from 0 to 9 with a mouse, pen or finger."></canvas>
             </div>
-            <p class="demo-result" role="status">Loading the model</p>
+            <p class="demo-result" role="status">Waking up the AI</p>
             <div class="demo-controls">
-                <fieldset>
-                    <legend>Model precision</legend>
-                    <div class="segments">
-                        ${[8, 4, 2].map((bits) => `
-                        <label><input type="radio" name="precision" value="${bits}"${bits === 8 ? ' checked' : ''}><span>${bits}-bit</span></label>`).join('')}
-                    </div>
-                </fieldset>
-                <button class="button button-secondary" type="button" data-action="example">Draw one for me</button>
+                <button class="button" type="button" data-action="example">Draw one for me</button>
                 <button class="button button-secondary" type="button" data-action="clear">Clear</button>
             </div>
-            <p class="demo-size"></p>
             <p class="demo-note">${demo.note}</p>
-        </div>
-    </section>
+        </section>
+        <section class="tile blue version" aria-label="Size of the AI">
+            <div aria-live="polite">
+                <p class="version-size">${demo.versions[8].size}</p>
+                <p class="version-text">${demo.versions[8].text}</p>
+            </div>
+            <fieldset>
+                <legend>Squeeze it</legend>
+                <div class="segments">
+                    ${[8, 4, 2].map((bits) => `
+                    <label><input type="radio" name="precision" value="${bits}"${bits === 8 ? ' checked' : ''}><span>${bits}-bit</span></label>`).join('')}
+                </div>
+            </fieldset>
+        </section>
+    </div>
 
     <section class="wrap section" id="work">
         <div class="section-head">
             <h2>${work.title}</h2>
             <p class="lead">${work.text}</p>
         </div>
-        <article class="featured">
-            <div class="featured-art">
-                ${featured.images.map((img) => `<img src="${root}${img.src}" alt="${img.alt}" width="370" height="783" loading="lazy">`).join('')}
-            </div>
-            <div class="featured-copy">
-                <h3>${featured.title}</h3>
-                <p>${featured.text}</p>
-                <p class="muted">${featured.meta}</p>
-                <div class="actions">
-                    ${link(featured.links[0], 'button')}
-                    ${link(featured.links[1], 'button button-secondary')}
+        <div class="work-grid">
+            <article class="tile blue featured">
+                <div class="featured-copy">
+                    <h3>${featured.title}</h3>
+                    <p class="lead">${featured.text}</p>
+                    <p>${featured.meta}</p>
+                    <div class="actions">
+                        ${link(featured.links[0], 'button')}
+                        ${link(featured.links[1], 'button button-secondary')}
+                    </div>
                 </div>
-            </div>
-        </article>
-        <ul class="projects">
-            ${work.projects.map((p) => `
-            <li>
-                <div><h3>${p.title}</h3><p class="muted">${p.meta}</p></div>
+                <div class="featured-art">
+                    ${featured.images.map((img) => `<img src="${root}${img.src}" alt="${img.alt}" width="370" height="783" loading="lazy">`).join('')}
+                </div>
+            </article>
+            ${work.projects.map((p, i) => `
+            <article class="tile ${projectColors[i % projectColors.length]} project">
+                <h3>${p.title}</h3>
                 <p>${p.text}</p>
-                ${link(p.link)}
-            </li>`).join('')}
-        </ul>
-    </section>
-
-    <section class="band" id="approach">
-        <div class="wrap section approach">
-            <div class="section-head">
-                <h2>${approach.title}</h2>
-                <p class="lead">${approach.text}</p>
-            </div>
-            <div class="steps">
-                ${approach.steps.map((s) => `<div><h3>${s.title}</h3><p>${s.text}</p></div>`).join('')}
-            </div>
-            <figure class="cost">
-                <figcaption><h3>${approach.chart.title}</h3><p>${approach.chart.text}</p></figcaption>
-                <table>
-                    <thead><tr><th scope="col">Version</th><th scope="col">Size</th><th scope="col">Digits read correctly</th></tr></thead>
-                    <tbody>
-                        ${approach.chart.rows.map((r) => `
-                        <tr>
-                            <th scope="row">${r.label}</th>
-                            <td>${r.size}</td>
-                            <td><div><span class="bar"><i style="width:${r.accuracy}%"></i></span><b>${r.accuracy}%</b></div></td>
-                        </tr>`).join('')}
-                    </tbody>
-                </table>
-                <p>${approach.chart.after}</p>
-            </figure>
+                ${link(p.link, 'button button-secondary')}
+            </article>`).join('')}
         </div>
     </section>
 
-    <section class="wrap section contact" id="contact">
-        <h2>${contact.title}</h2>
-        <p class="lead">${contact.text}</p>
-        <a class="contact-email" href="mailto:${brand.email}">${brand.email}</a>
-    </section>`;
+    <section class="wrap section approach" id="approach">
+        <div class="section-head">
+            <h2>${approach.title}</h2>
+            <p class="lead">${approach.text}</p>
+        </div>
+        <dl class="steps">
+            ${approach.steps.map((s) => `<div><dt>${s.title}</dt><dd>${s.text}</dd></div>`).join('')}
+        </dl>
+        <figure class="tile dark cost">
+            <figcaption><h3>${approach.chart.title}</h3><p>${approach.chart.text}</p></figcaption>
+            <ul class="bars">
+                ${approach.chart.rows.map((r) => `
+                <li>
+                    <p><b>${r.size}</b> <span>${r.label}</span></p>
+                    <div class="bar" style="--value:${r.accuracy}%"><span>${r.accuracy}% right</span></div>
+                </li>`).join('')}
+            </ul>
+            <p class="cost-after">${approach.chart.after}</p>
+        </figure>
+    </section>
+
+    <div class="wrap section" id="contact">
+        <section class="tile pink contact">
+            <h2>${contact.title}</h2>
+            <p class="lead">${contact.text}</p>
+            <a class="contact-email" href="mailto:${brand.email}">${brand.email}</a>
+        </section>
+    </div>`;
 }
 
-const pageHead = ({ title, description }) => `
-    <div class="wrap page-head">
+const headTile = ({ title, description }, color, extra = '') => `
+    <header class="tile ${color} page-head">
         <h1>${title}</h1>
         <p class="lead">${description}</p>
-    </div>`;
+        ${extra}
+    </header>`;
 
-const topics = (items) => `
-    <div class="wrap topics">
-        ${items.map((item) => `
-        <section>
-            <h2>${item.title}</h2>
-            <div>${item.content.map((p) => `<p>${p}</p>`).join('')}</div>
-        </section>`).join('')}
-    </div>`;
+const textTile = (title, body, color) => `
+    <section class="tile ${color}">
+        <h2>${title}</h2>
+        ${body}
+    </section>`;
 
-const aboutPage = ({ about }) => pageHead(about) + topics(about.sections);
+function aboutPage({ about }) {
+    const colors = ['blue', 'peach', 'green', 'pink'];
+    return `<div class="wrap page-grid">
+        ${headTile(about, 'yellow')}
+        ${about.sections.map((s, i) => textTile(s.title, s.content.map((p) => `<p>${p}</p>`).join(''), colors[i % colors.length])).join('')}
+    </div>`;
+}
 
 // Each paper: { title, authors, venue, date, summary, url, pdf }
 function paperItem(p) {
@@ -204,34 +213,27 @@ function paperItem(p) {
     return `
         <li>
             <h3>${p.url ? `<a href="${p.url}">${p.title}</a>` : p.title}</h3>
-            ${meta ? `<p class="muted">${meta}</p>` : ''}
+            ${meta ? `<p>${meta}</p>` : ''}
             ${p.summary ? `<p>${p.summary}</p>` : ''}
             ${p.pdf ? `<p><a href="${href(p.pdf)}">Download the PDF</a></p>` : ''}
         </li>`;
 }
 
 function researchPage({ research }) {
+    const colors = ['pink', 'yellow', 'peach'];
     const papers = research.papers.length
         ? `<ul class="papers">${research.papers.map(paperItem).join('')}</ul>`
-        : `<p>${research.empty_text}</p><p>Until then, we're on ${research.empty_links.map((l) => link(l)).join(' and ')}.</p>`;
-    return `${pageHead(research)}
-    <div class="wrap topics">
-        <section>
-            <h2>${research.questions_title}</h2>
-            <div>${research.questions.map((q) => `<h3>${q.title}</h3><p>${q.text}</p>`).join('')}</div>
-        </section>
-        <section>
-            <h2>${research.papers_title}</h2>
-            <div>${papers}</div>
-        </section>
+        : `<p>${research.empty_text}</p><div class="actions">${research.empty_links.map((l) => link(l, 'button button-secondary')).join('')}</div>`;
+    return `<div class="wrap page-grid thirds">
+        ${headTile(research, 'green')}
+        ${research.questions.map((q, i) => textTile(q.title, `<p>${q.text}</p>`, colors[i % colors.length])).join('')}
+        ${textTile(research.papers_title, papers, 'blue wide')}
     </div>`;
 }
 
 const notFoundPage = ({ not_found: n }) => `
-    <div class="wrap page-head">
-        <h1>${n.title}</h1>
-        <p class="lead">${n.text}</p>
-        <div class="actions">${link(n.link, 'button')}</div>
+    <div class="wrap page-grid">
+        ${headTile({ title: n.title, description: n.text }, 'yellow', `<div class="actions">${link(n.link, 'button')}</div>`)}
     </div>`;
 
 /* Start ------------------------------------------------------------------ */
@@ -247,7 +249,7 @@ async function start() {
         data = await response.json();
     } catch (error) {
         console.error(error);
-        main.innerHTML = '<div class="wrap page-head"><h1>This page didn\'t load</h1><p class="lead">Check your connection and reload the page.</p></div>';
+        main.innerHTML = '<div class="wrap page-grid"><div class="tile yellow page-head"><h1>This page didn\'t load</h1><p class="lead">Check your connection and reload.</p></div></div>';
         return;
     }
 
@@ -265,8 +267,8 @@ async function start() {
     }
 
     if (page === 'home') {
-        const { startDemo } = await import('./digit-demo.js');
-        startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`, data.home.demo.accuracy);
+        const { startDemo } = await import(`./digit-demo.js?v=${VERSION}`);
+        startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`, data.home.demo.versions);
     }
 }
 
