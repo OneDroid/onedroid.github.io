@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://onedroid.github.io/</loc>
+    <loc>https://www.onedroid.org/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://onedroid.github.io/pages/about.html</loc>
+    <loc>https://www.onedroid.org/pages/about.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.onedroid.org/pages/research.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
