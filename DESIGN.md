@@ -42,6 +42,7 @@ Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
 - Gaps between tiles are 12px on phones and 16px above. The page edge uses 12 and 24px.
 - Tiles on a row have different widths, so they don't read as a row of identical cards.
 - Content is at most 1240px wide. Breakpoints: 640, 720, 800, 960 and 1100px.
+  The header switches to the menu button below 800px.
 - The hero is the one full-width band: copy on the left, phone on the right, and the
   phone stacked under the copy below 960px. The phone's bottom edge runs off the band.
 - No shadows, no gradients, no borders on tiles. The hero sky has the only gradient.

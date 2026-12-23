@@ -26,7 +26,7 @@ function renderHeader(data) {
     const current = `pages/${page}.html`;
     header.innerHTML = `
         <div class="wrap header-bar">
-            <a class="brand" href="${root}index.html" aria-label="${data.brand.name} home">${logo()}<span>${data.brand.name}</span></a>
+            <a class="brand" href="${root}index.html" aria-label="${data.brand.name} home">${logo()}<span>${data.brand.name}<small>${data.brand.tagline.replace('&', '&amp;')}</small></span></a>
             <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul>
@@ -141,7 +141,7 @@ function homePage({ home, brand }) {
     <div class="hero" id="demo">
         <div class="wrap hero-grid">
             <section class="hero-copy">
-                <p class="hero-brand"><img src="${root}assets/img/logo-light.png" width="48" height="48" alt=""><span><b>${brand.name}</b> ${hero.label}</span></p>
+                <p class="hero-brand"><img src="${root}assets/img/logo-light.png" width="48" height="48" alt=""><span><b>${brand.name}</b> <span class="nowrap">${hero.label}</span></span></p>
                 <h1>${hero.title}</h1>
                 <p class="lead">${hero.text}</p>
                 <div class="actions">
