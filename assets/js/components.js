@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '21';
+const VERSION = '23';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -132,16 +132,23 @@ const phone = ({ demo, brand }) => `
         </div>
     </section>`;
 
+// The whole card opens the first link. Any other links sit above it.
+const appCard = (app) => `
+    <li class="app-card">
+        <div class="app-art"><img src="${root}${app.image}" alt="${app.alt}" width="1280" height="732" loading="lazy"></div>
+        <h3>${app.title}</h3>
+        <p>${app.text}</p>
+        <p class="app-links">${app.links.map(({ label, url }) => `<a href="${href(url)}" aria-label="${app.title} on ${label}">${label}</a>`).join('')}</p>
+    </li>`;
+
 function homePage({ home, brand }) {
-    const { hero, demo, work, approach, contact } = home;
-    const { featured } = work;
+    const { hero, demo, apps, work, approach, contact } = home;
     const projectColors = ['peach', 'green', 'lilac'];
     return `
     <div class="hero" id="demo">
         <div class="hero-light" aria-hidden="true"></div>
         <div class="wrap hero-grid">
             <section class="hero-copy">
-                <p class="hero-brand"><img src="${root}assets/img/logo-dark.png" width="48" height="48" alt=""><span><b>${brand.name}</b> <span class="nowrap">${hero.label}</span></span></p>
                 <h1>${hero.title}</h1>
                 <p class="lead">${hero.text}</p>
                 <div class="actions">
@@ -154,25 +161,24 @@ function homePage({ home, brand }) {
     </div>
 
     <section class="wrap section" id="work">
+        <div class="section-head section-head-row">
+            <div>
+                <h2>${apps.title}</h2>
+                <p class="lead">${apps.text}</p>
+            </div>
+            <a class="arrow-link" href="${href(apps.link.url)}">${apps.link.label}${icon(ICONS.arrow)}</a>
+        </div>
+        <ul class="app-grid">
+            ${apps.items.map(appCard).join('')}
+        </ul>
+    </section>
+
+    <section class="wrap section" id="more">
         <div class="section-head">
             <h2>${work.title}</h2>
             <p class="lead">${work.text}</p>
         </div>
         <div class="work-grid">
-            <article class="tile blue featured">
-                <div class="featured-copy">
-                    <h3>${featured.title}</h3>
-                    <p class="lead">${featured.text}</p>
-                    <p>${featured.meta}</p>
-                    <div class="actions">
-                        ${link(featured.links[0], 'button')}
-                        ${link(featured.links[1], 'button button-secondary')}
-                    </div>
-                </div>
-                <div class="featured-art">
-                    ${featured.images.map((img) => `<img src="${root}${img.src}" alt="${img.alt}" width="370" height="783" loading="lazy">`).join('')}
-                </div>
-            </article>
             ${work.projects.map((p, i) => `
             <article class="tile ${projectColors[i % projectColors.length]} project">
                 <h3>${p.title}</h3>

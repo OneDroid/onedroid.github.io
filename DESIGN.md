@@ -54,12 +54,17 @@ Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
 - Buttons are pills, 50px tall. Primary is ink with white text, secondary is a 2px ink outline.
 - Every control is at least 44px tall, except footer links on desktop, with a 3px focus ring.
 - The drawing ring copies the logo: a circle with a gap where the answer appears.
+- App cards are a picture with the name, one sentence and store links under it. The whole
+  card opens the first link. Two in a row from 640px.
 - The phone is drawn in CSS and holds the working demo. Every button in it does something;
   only the status bar is for show.
 
 ## Imagery
 
 Real screenshots only. No stock photos, generated art or emoji.
+
+App cards use 1280 by 732 WebP pictures named `app-*.webp`: the app's own screenshots in
+phones on one flat color, with the bottom running off the edge.
 
 ## Voice
 

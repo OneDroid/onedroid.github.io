@@ -21,7 +21,6 @@
   ],
   "home": {
     "hero": {
-      "label": "Studio",
       "title": "Let your phone do the thinking",
       "text": "OneDroid creates mobile apps, <span class=\"nowrap\">AI-powered</span> solutions, and smart technology that make life better.",
       "primary": { "label": "See our work", "url": "#work" },
@@ -30,22 +29,47 @@
     "demo": {
       "title": "Draw a digit"
     },
+    "apps": {
+      "title": "Our apps",
+      "text": "Fix a photo, find a prompt, tune in to a radio station or build an image dataset.",
+      "link": { "label": "See us on Google Play", "url": "https://play.google.com/store/apps/dev?id=5962956649726138071" },
+      "items": [
+        {
+          "title": "RePixel",
+          "text": "Sharpen, restore and edit photos with AI that runs on your phone. It works offline.",
+          "image": "assets/img/app-repixel.webp",
+          "alt": "RePixel's tools on a phone, beside before and after photos",
+          "links": [{ "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=org.onedroid.image.enhancer" }]
+        },
+        {
+          "title": "Qik Prompt",
+          "text": "Find an AI photo style you like, then open its prompt in Gemini or ChatGPT with one tap.",
+          "image": "assets/img/app-qik-prompt.webp",
+          "alt": "Qik Prompt showing a grid of photo styles",
+          "links": [{ "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=org.onedroid.prompt" }]
+        },
+        {
+          "title": "RadioWave",
+          "text": "More than 50,000 radio stations in one app. Save the ones you love and see what song is on.",
+          "image": "assets/img/app-radiowave.webp",
+          "alt": "RadioWave's station search, player and home screens",
+          "links": [
+            { "label": "GitHub", "url": "https://github.com/OneDroid/RadioWave" },
+            { "label": "F-Droid", "url": "https://f-droid.org/en/packages/org.onedroid.radiowave/" }
+          ]
+        },
+        {
+          "title": "DataDroid",
+          "text": "Build image datasets with your camera. AI on the phone sorts each photo into the right class.",
+          "image": "assets/img/app-datadroid.webp",
+          "alt": "DataDroid's class list, auto-sort camera and class balance screens",
+          "links": [{ "label": "GitHub", "url": "https://github.com/tawhidmonowar/DataDroid" }]
+        }
+      ]
+    },
     "work": {
-      "title": "Things we've made",
-      "text": "All open source. Apps with our own AI in them are on the way.",
-      "featured": {
-        "title": "RadioWave",
-        "text": "More than 50,000 radio stations in one app. Tune in to another country, save the ones you love and see what song is on.",
-        "meta": "For Android. The iPhone version is in early access.",
-        "images": [
-          { "src": "assets/img/radiowave-home.webp", "alt": "RadioWave home screen with saved and recently updated stations" },
-          { "src": "assets/img/radiowave-player.webp", "alt": "RadioWave player showing a spinning record and playback controls" }
-        ],
-        "links": [
-          { "label": "Get it on F-Droid", "url": "https://f-droid.org/en/packages/org.onedroid.radiowave/" },
-          { "label": "See the code", "url": "https://github.com/OneDroid/RadioWave" }
-        ]
-      },
+      "title": "More open source",
+      "text": "Free tools for people who build apps or are learning to code.",
       "projects": [
         {
           "title": "DroidPage",
