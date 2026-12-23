@@ -87,6 +87,7 @@ export async function startDemo(el, modelUrl) {
     const canvas = el.querySelector('.ring canvas');
     const answer = el.querySelector('.ring-answer');
     const result = el.querySelector('.demo-result');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const scratch = document.createElement('canvas');
     scratch.width = scratch.height = GRID * OVERSAMPLE;
 
@@ -109,6 +110,7 @@ export async function startDemo(el, modelUrl) {
     let isExample = false;
     let exampleIndex = 0;
     let animation = 0;
+    let shown = ''; // The digit in the ring.
     let opening = null; // Waits for the pad to be on screen, then draws the first example.
 
     function paint() {
@@ -125,15 +127,37 @@ export async function startDemo(el, modelUrl) {
         tracePath(ctx, strokes, (p) => ({ x: p.x * side, y: p.y * side }));
     }
 
+    // The digit grows into place, and shrinks away when the pad is cleared.
+    function showAnswer(text) {
+        if (text === shown) return;
+        shown = text;
+        answer.getAnimations().forEach((a) => a.cancel());
+        if (reducedMotion.matches) {
+            answer.textContent = text;
+        } else if (text) {
+            answer.textContent = text;
+            answer.animate(
+                [{ opacity: 0, scale: 0.3, filter: 'blur(8px)' }, { opacity: 1, scale: 1, filter: 'blur(0)' }],
+                { duration: 550, easing: 'cubic-bezier(0.34, 1.5, 0.64, 1)' }
+            );
+        } else {
+            const leaving = answer.animate([{ opacity: 1, scale: 1 }, { opacity: 0, scale: 0.6 }], { duration: 200, easing: 'ease-in', fill: 'forwards' });
+            leaving.onfinish = () => {
+                answer.textContent = '';
+                leaving.cancel();
+            };
+        }
+    }
+
     function read() {
         if (!strokes.length) {
-            answer.textContent = '';
+            showAnswer('');
             result.textContent = 'Anything from 0 to 9';
             return;
         }
         const { digit, probabilities } = predict(versions[bits], strokesToPixels(strokes, scratch));
         const sure = Math.min(99, Math.round(probabilities[digit] * 100));
-        answer.textContent = digit;
+        showAnswer(String(digit));
         const reading = sure >= 60 ? `It's a ${digit}! ${sure}% sure.` : `Hmm, maybe a ${digit}? ${sure}% sure.`;
         result.textContent = isExample ? `${reading} Your turn.` : reading;
     }
@@ -164,7 +188,7 @@ export async function startDemo(el, modelUrl) {
         const stroke = nextExample();
         strokes = [];
         paint();
-        answer.textContent = '';
+        showAnswer('');
         result.textContent = 'Drawing one for you';
         let elapsed = -pause;
         let last;
@@ -193,7 +217,10 @@ export async function startDemo(el, modelUrl) {
     canvas.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 || active) return;
         stopAnimation();
-        if (isExample) strokes = [];
+        if (isExample) {
+            strokes = [];
+            showAnswer('');
+        }
         isExample = false;
         active = { id: e.pointerId, stroke: [toPoint(e)] };
         strokes.push(active.stroke);
@@ -231,7 +258,7 @@ export async function startDemo(el, modelUrl) {
 
     new ResizeObserver(paint).observe(canvas);
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (reducedMotion.matches) {
         showExample();
     } else {
         read();

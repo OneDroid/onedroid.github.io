@@ -22,9 +22,9 @@
   --blue: #A9D2FF;
   --green: #B5EBBD;
   --peach: #FFC39B;
-  --lilac: #DCD0FF;
   --answer: #0B5AD6;
   --dark-tile: #1F1F1F;
+  --panel: #0E0E11;
 
   /* The header and footer sit on the same black as the page. */
   --bar: var(--page);
@@ -71,7 +71,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+/* Phones draw a blue box over anything tapped. The :active styles replace it. */
+html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
@@ -141,8 +142,6 @@ a:hover { text-decoration-thickness: 4px; }
 .blue { background: var(--blue); }
 .green { background: var(--green); }
 .peach { background: var(--peach); }
-.lilac { background: var(--lilac); }
-.dark { background: var(--dark-tile); color: #FFFFFF; }
 
 /* Buttons ---------------------------------------------------------------- */
 
@@ -202,7 +201,7 @@ a:hover { text-decoration-thickness: 4px; }
   text-decoration: none;
 }
 
-.site-nav a:hover { background: var(--bar-hover); }
+.site-nav a:hover, .site-nav a:active { background: var(--bar-hover); }
 .site-nav a[aria-current] { background: var(--bar-text); color: var(--bar); }
 .site-nav a:focus-visible { outline-color: var(--bar-text); border-radius: 99px; }
 
@@ -218,6 +217,7 @@ a:hover { text-decoration-thickness: 4px; }
   cursor: pointer;
 }
 
+.menu-button:active { background: var(--bar-hover); }
 .menu-button:focus-visible { border-radius: 99px; }
 
 @media (max-width: 799px) {
@@ -251,9 +251,9 @@ a:hover { text-decoration-thickness: 4px; }
 
 /* Colored light that rises from the bottom when the page opens, then drifts.
    Two layers move at different speeds so the colors keep mixing. */
-.hero-light { position: absolute; inset: 0; pointer-events: none; animation: light-rise 3.2s cubic-bezier(0.23, 1, 0.32, 1) both; }
+.glow { position: absolute; inset: 0; pointer-events: none; animation: light-rise 3.2s cubic-bezier(0.23, 1, 0.32, 1) both; }
 
-.hero-light::before, .hero-light::after {
+.glow::before, .glow::after {
   content: '';
   position: absolute;
   inset: 0 -12% -12%;
@@ -263,9 +263,9 @@ a:hover { text-decoration-thickness: 4px; }
 }
 
 /* --reach is how far up the light gets, --base how high above the bottom it starts. */
-.hero-light { --reach: 100%; --base: 0%; }
+.glow { --reach: 100%; --base: 0%; }
 
-.hero-light::before {
+.glow::before {
   background:
     radial-gradient(24% calc(var(--reach) * 0.72) at 3% calc(102% - var(--base)), var(--light-blue), transparent),
     radial-gradient(21% calc(var(--reach) * 0.5) at 21% calc(104% - var(--base)), var(--light-violet), transparent),
@@ -277,7 +277,7 @@ a:hover { text-decoration-thickness: 4px; }
   animation: light-drift 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 }
 
-.hero-light::after {
+.glow::after {
   background:
     radial-gradient(22% calc(var(--reach) * 0.55) at 12% calc(100% - var(--base)), var(--light-blue), transparent),
     radial-gradient(18% calc(var(--reach) * 0.5) at 33% calc(102% - var(--base)), var(--light-violet), transparent),
@@ -289,7 +289,7 @@ a:hover { text-decoration-thickness: 4px; }
 
 /* The phone sits under the text here, so the light starts behind its top half. */
 @media (max-width: 959px) {
-  .hero-light { --reach: 620px; --base: 440px; }
+  .glow { --reach: 620px; --base: 440px; }
 }
 
 @keyframes light-rise {
@@ -310,7 +310,7 @@ a:hover { text-decoration-thickness: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-light, .hero-light::before, .hero-light::after { animation: none; }
+  .glow, .glow::before, .glow::after { animation: none; }
 }
 
 .hero-grid { position: relative; display: grid; gap: 48px; padding-top: 48px; }
@@ -319,12 +319,12 @@ a:hover { text-decoration-thickness: 4px; }
 .hero-copy h1 { font-size: var(--text-hero); line-height: 1.08; letter-spacing: -0.04em; }
 .hero-copy .lead { margin-top: 24px; color: #D6D6DB; }
 
-/* Light buttons, because the hero is dark. */
-.hero-copy .button { gap: 8px; padding-inline: 22px; border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
-.hero-copy .button:hover { border-color: #DADADF; background: #DADADF; }
-.hero-copy .button-secondary { border-color: rgb(255 255 255 / 0.5); background: rgb(0 0 0 / 0.35); color: #FFFFFF; }
-.hero-copy .button-secondary:hover { border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
-.hero-copy .button:focus-visible { outline-color: #FFFFFF; }
+/* Light buttons for the hero and the contact panel, which are dark. */
+.on-dark .button { gap: 8px; padding-inline: 22px; border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
+.on-dark .button:hover { border-color: #DADADF; background: #DADADF; }
+.on-dark .button-secondary { border-color: rgb(255 255 255 / 0.5); background: rgb(0 0 0 / 0.35); color: #FFFFFF; }
+.on-dark .button-secondary:hover { border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
+.on-dark .button:focus-visible { outline-color: #FFFFFF; }
 
 @media (max-width: 399px) {
   .hero-copy .button { gap: 6px; padding-inline: 16px; font-size: var(--text-small); }
@@ -371,7 +371,7 @@ a:hover { text-decoration-thickness: 4px; }
 .app-bar p { color: var(--screen-muted); font-size: 0.8125rem; line-height: 1.3; }
 
 .icon-button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--screen-tint); color: var(--ink); cursor: pointer; }
-.icon-button:hover { background: #DCE7F3; }
+.icon-button:hover, .icon-button:active { background: #DCE7F3; }
 .icon-button:focus-visible { border-radius: 50%; }
 
 .pad { padding: 14px 12px 16px; border-radius: 28px; background: var(--screen-tint); text-align: center; }
@@ -431,7 +431,7 @@ a:hover { text-decoration-thickness: 4px; }
 .app-card { --card-radius: 20px; position: relative; }
 .app-art { overflow: hidden; border-radius: var(--card-radius); background: var(--dark-tile); }
 .app-art img { width: 100%; height: auto; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
-.app-card:hover img { transform: scale(1.03); }
+.app-card:hover img, .app-card:active img { transform: scale(1.03); }
 .app-card h3, .app-card p { padding-inline: 12px; }
 .app-card h3 { margin-top: 20px; }
 .app-card h3 + p { margin-top: 6px; color: var(--muted); }
@@ -453,82 +453,29 @@ a:hover { text-decoration-thickness: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .arrow-link svg, .app-art img { transition: none; }
-  .arrow-link:hover svg, .app-card:hover img { transform: none; }
-}
-
-/* Home: more open source ------------------------------------------------- */
-
-.work-grid { display: grid; gap: var(--gap); }
-
-.project { display: flex; flex-direction: column; align-items: flex-start; }
-.project h3 { font-size: 1.75rem; }
-.project p { margin: 10px 0 28px; }
-.project .button { margin-top: auto; }
-
-@media (min-width: 720px) {
-  .work-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .project { grid-column: span 6; }
-  .project:first-child { grid-column: 1 / -1; }
-}
-
-@media (min-width: 960px) {
-  .project:first-child { grid-column: span 5; }
-  .project:nth-child(2) { grid-column: span 4; }
-  .project:nth-child(3) { grid-column: span 3; padding-inline: 32px; }
-}
-
-/* Home: approach --------------------------------------------------------- */
-
-.steps { display: grid; gap: 28px; padding-inline: 12px; }
-.steps dd { margin-top: 8px; color: var(--muted); }
-
-.cost { display: grid; gap: 32px; margin-top: 48px; }
-.cost h3 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); line-height: 1.08; letter-spacing: -0.04em; }
-.cost figcaption p { margin-top: 14px; }
-
-.bars { display: grid; gap: 16px; }
-.bars b { font-size: 1.25rem; }
-.bars p span { margin-left: 6px; }
-.bar { margin-top: 6px; border-radius: 99px; background: rgb(255 255 255 / 0.14); }
-
-.bar span {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  width: var(--value);
-  min-height: 48px;
-  padding: 0 18px;
-  border-radius: 99px;
-  background: var(--green);
-  color: var(--ink);
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.bars li:nth-child(2) .bar span { background: var(--yellow); }
-.bars li:nth-child(3) .bar span { background: var(--pink); }
-.cost-after { font-size: var(--text-lead); font-weight: 500; }
-
-@media (min-width: 800px) {
-  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-  .cost { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto 1fr; column-gap: 56px; row-gap: 20px; }
-  .bars { grid-column: 2; grid-row: 1 / 3; }
-  .cost-after { align-self: end; }
+  .arrow-link:hover svg, .app-card:hover img, .app-card:active img { transform: none; }
 }
 
 /* Home: contact ---------------------------------------------------------- */
 
-.contact h2 { font-size: var(--text-h1); line-height: 1; letter-spacing: -0.05em; }
-.contact .lead { margin-top: 16px; }
-
-.contact-email {
-  display: inline-block;
-  margin-top: clamp(40px, 8vw, 88px);
-  font-size: clamp(1.4rem, 6.2vw, 4rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.05em;
+/* Closes the page the way the hero opens it: dark, with light rising from the bottom. */
+.contact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  justify-items: center;
+  padding: clamp(64px, 9vw, 120px) 20px clamp(88px, 13vw, 176px);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
 }
+
+.contact .glow { --reach: 62%; --base: 0%; z-index: -1; }
+.contact h2 { font-size: var(--text-hero); line-height: 1.08; letter-spacing: -0.04em; }
+.contact .lead { max-width: 30em; margin-top: 16px; color: #D6D6DB; text-wrap: balance; }
+.contact .actions { justify-content: center; }
+.copy-button { min-width: 136px; }
 
 /* Inner pages ------------------------------------------------------------ */
 
@@ -557,9 +504,7 @@ a:hover { text-decoration-thickness: 4px; }
 .footer-brand p + p { margin-top: 8px; }
 .footer-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.04em; }
 .site-footer h2 { margin-bottom: 8px; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.02em; }
-.footer-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 20px; border: 2px solid var(--bar-text); border-radius: 99px; font-weight: 500; text-decoration: none; }
-.footer-more:hover { background: var(--bar-text); color: var(--bar); }
-.footer-more:focus-visible { border-radius: 99px; }
+.footer-more { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .site-footer li a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .copyright { color: var(--bar-muted); }
@@ -567,5 +512,5 @@ a:hover { text-decoration-thickness: 4px; }
 @media (min-width: 800px) {
   .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
   .footer-brand { grid-column: auto; }
-  .site-footer li a { min-height: 36px; }
+  .site-footer li a, .footer-more { min-height: 36px; }
 }

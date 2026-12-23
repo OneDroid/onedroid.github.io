@@ -15,14 +15,19 @@
   },
   "footer": {
     "projects": {
-      "title": "Our projects",
-      "more": { "label": "See more", "url": "https://github.com/orgs/OneDroid/repositories" }
+      "title": "Open Source",
+      "items": [
+        { "label": "RadioWave", "url": "https://github.com/OneDroid/RadioWave" },
+        { "label": "DataDroid", "url": "https://github.com/tawhidmonowar/DataDroid" },
+        { "label": "ReadOut", "url": "https://github.com/tawhidmonowar/ReadOut" }
+      ],
+      "more": { "label": "See more", "url": "https://github.com/OneDroid" }
     },
     "pages_title": "Explore",
     "socials_title": "Find us"
   },
   "navigation": [
-    { "label": "Our work", "url": "index.html#work" },
+    { "label": "Projects", "url": "index.html#work" },
     { "label": "Research", "url": "pages/research.html" },
     { "label": "About", "url": "pages/about.html" },
     { "label": "Contact", "url": "index.html#contact" }
@@ -38,7 +43,7 @@
       "title": "Draw a digit"
     },
     "apps": {
-      "title": "Our Projects",
+      "title": "Projects",
       "text": "Fix a photo, find a prompt, tune in to a radio station or build an image dataset.",
       "link": { "label": "See us on Google Play", "url": "https://play.google.com/store/apps/dev?id=5962956649726138071" },
       "items": [
@@ -89,58 +94,9 @@
         }
       ]
     },
-    "work": {
-      "title": "More open source",
-      "text": "Free tools for people who build apps or are learning to code.",
-      "projects": [
-        {
-          "title": "DroidPage",
-          "text": "Made an app? Pick a theme, fill in a form and download a web page for it.",
-          "link": { "label": "Make a page", "url": "https://www.onedroid.org/DroidPage/" }
-        },
-        {
-          "title": "Pngine",
-          "text": "Makes PNG files smaller, right on the device. For Kotlin developers.",
-          "link": { "label": "Read the docs", "url": "https://www.onedroid.org/pngine/" }
-        },
-        {
-          "title": "GreedyCoder",
-          "text": "Coding problems you can practise offline.",
-          "link": { "label": "See the code", "url": "https://github.com/OneDroid/GreedyCoder" }
-        }
-      ]
-    },
-    "approach": {
-      "title": "How do you fit AI on a phone?",
-      "text": "Carefully. A phone has little memory, a small battery and no fan.",
-      "steps": [
-        {
-          "title": "Squeeze it",
-          "text": "We store the model's numbers with fewer bits, drop the parts it doesn't use, and teach small models to copy big ones."
-        },
-        {
-          "title": "Find the right chip",
-          "text": "Your phone has a few. We time the model on each one and watch what it does to the battery."
-        },
-        {
-          "title": "Try it for real",
-          "text": "We run it on real phones, including cheap ones, inside a real app."
-        }
-      ],
-      "chart": {
-        "title": "Squeeze too hard and it breaks",
-        "text": "Here's the digit AI from the top of this page at three sizes. We tested each on 10,000 digits it had never seen.",
-        "rows": [
-          { "label": "8-bit", "size": "51 KB", "accuracy": 98.5 },
-          { "label": "4-bit", "size": "26 KB", "accuracy": 96.6 },
-          { "label": "2-bit", "size": "13 KB", "accuracy": 46.3 }
-        ],
-        "after": "Our research is about making that last bar longer."
-      }
-    },
     "contact": {
       "title": "Got an idea?",
-      "text": "An app, a game, or an AI model that's too big for a phone. Tell us about it."
+      "text": "An app, a game, or an AI model that can be integrated into a phone. Tell us about it."
     }
   },
   "research": {

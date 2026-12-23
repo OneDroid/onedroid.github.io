@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '32';
+const VERSION = '40';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -57,13 +57,11 @@ function renderHeader(data) {
     });
 }
 
-// The projects are the ones listed on the home page.
-function renderFooter({ brand, navigation, footer, home }) {
+function renderFooter({ brand, navigation, footer }) {
     const stores = [
         brand.playstore_url && { label: 'Google Play', url: brand.playstore_url },
         brand.appstore_url && { label: 'App Store', url: brand.appstore_url }
     ].filter(Boolean);
-    const projects = home.work.projects.slice(0, 3).map((p) => ({ label: p.title, url: p.link.url }));
     const list = (items) => `<ul>${items.map((item) => `<li>${link(item)}</li>`).join('')}</ul>`;
 
     document.getElementById('site-footer').innerHTML = `
@@ -75,7 +73,7 @@ function renderFooter({ brand, navigation, footer, home }) {
             </div>
             <section>
                 <h2>${footer.projects.title}</h2>
-                ${list(projects)}
+                ${list(footer.projects.items)}
                 ${link(footer.projects.more, 'footer-more')}
             </section>
             <nav aria-labelledby="footer-pages"><h2 id="footer-pages">${footer.pages_title}</h2>${list(navigation)}</nav>
@@ -91,12 +89,14 @@ const icon = (paths, size = 20) =>
 
 const ICONS = {
     arrow: '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/>',
+    copy: '<rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15a2 2 0 0 1-2-2V6a3 3 0 0 1 3-3h7a2 2 0 0 1 2 2"/>',
     brush: '<path d="m16 22-1-4"/><path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1"/><path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z"/><path d="m8 22 1-4"/>'
 };
 
 const statusBar = `
     <div class="phone-status" aria-hidden="true">
-        <span>9:41</span>
+        <span class="phone-time"></span>
         <i class="phone-camera"></i>
         <svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor">
             <rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/><rect x="9" y="4" width="3" height="9" rx="1"/><rect x="13.5" y="1" width="3" height="12" rx="1"/>
@@ -149,13 +149,12 @@ const appCard = (app) => `
     </li>`;
 
 function homePage({ home, brand }) {
-    const { hero, demo, apps, work, approach, contact } = home;
-    const projectColors = ['peach', 'green', 'lilac'];
+    const { hero, demo, apps, contact } = home;
     return `
     <div class="hero" id="demo">
-        <div class="hero-light" aria-hidden="true"></div>
+        <div class="glow" aria-hidden="true"></div>
         <div class="wrap hero-grid">
-            <section class="hero-copy">
+            <section class="hero-copy on-dark">
                 <h1>${hero.title}</h1>
                 <p class="lead">${hero.text}</p>
                 <div class="actions">
@@ -180,47 +179,15 @@ function homePage({ home, brand }) {
         </ul>
     </section>
 
-    <section class="wrap section" id="more">
-        <div class="section-head">
-            <h2>${work.title}</h2>
-            <p class="lead">${work.text}</p>
-        </div>
-        <div class="work-grid">
-            ${work.projects.map((p, i) => `
-            <article class="tile ${projectColors[i % projectColors.length]} project">
-                <h3>${p.title}</h3>
-                <p>${p.text}</p>
-                ${link(p.link, 'button button-secondary')}
-            </article>`).join('')}
-        </div>
-    </section>
-
-    <section class="wrap section approach" id="approach">
-        <div class="section-head">
-            <h2>${approach.title}</h2>
-            <p class="lead">${approach.text}</p>
-        </div>
-        <dl class="steps">
-            ${approach.steps.map((s) => `<div><dt>${s.title}</dt><dd>${s.text}</dd></div>`).join('')}
-        </dl>
-        <figure class="tile dark cost">
-            <figcaption><h3>${approach.chart.title}</h3><p>${approach.chart.text}</p></figcaption>
-            <ul class="bars">
-                ${approach.chart.rows.map((r) => `
-                <li>
-                    <p><b>${r.size}</b> <span>${r.label}</span></p>
-                    <div class="bar" style="--value:${r.accuracy}%"><span>${r.accuracy}% right</span></div>
-                </li>`).join('')}
-            </ul>
-            <p class="cost-after">${approach.chart.after}</p>
-        </figure>
-    </section>
-
     <div class="wrap section" id="contact">
-        <section class="tile pink contact">
+        <section class="contact on-dark">
+            <div class="glow" aria-hidden="true"></div>
             <h2>${contact.title}</h2>
             <p class="lead">${contact.text}</p>
-            <a class="contact-email" href="mailto:${brand.email}">${brand.email}</a>
+            <div class="actions">
+                <a class="button" href="mailto:${brand.email}">${icon(ICONS.mail)}${brand.email}</a>
+                <button class="button button-secondary copy-button" type="button" data-copy="${brand.email}">${icon(ICONS.copy)}<span role="status">Copy</span></button>
+            </div>
         </section>
     </div>`;
 }
@@ -275,6 +242,41 @@ const notFoundPage = ({ not_found: n }) => `
         ${headTile({ title: n.title, description: n.text }, 'yellow', `<div class="actions">${link(n.link, 'button')}</div>`)}
     </div>`;
 
+// Shows the visitor's own time on the phone, in their 12 or 24 hour style.
+// Like a real status bar, it leaves out AM and PM.
+function startClock(el) {
+    const format = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    let timer;
+    const tick = () => {
+        const parts = format.formatToParts(new Date());
+        const from = parts.findIndex((p) => p.type === 'hour');
+        const to = parts.findIndex((p) => p.type === 'minute');
+        el.textContent = parts.slice(from, to + 1).map((p) => p.value).join('');
+        clearTimeout(timer);
+        timer = setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+    };
+    tick();
+    // Timers sleep in background tabs, so catch up when the page is seen again.
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
+}
+
+// Copies the email address, for people whose browser has no mail app.
+function setupCopy(button) {
+    const label = button.querySelector('span');
+    let timer;
+    button.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(button.dataset.copy);
+            label.textContent = 'Copied';
+        } catch (error) {
+            console.error(error);
+            label.textContent = "Can't copy";
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => { label.textContent = 'Copy'; }, 2000);
+    });
+}
+
 /* Start ------------------------------------------------------------------ */
 
 const pages = { home: homePage, about: aboutPage, research: researchPage, not_found: notFoundPage };
@@ -306,6 +308,8 @@ async function start() {
     }
 
     if (page === 'home') {
+        startClock(main.querySelector('.phone-time'));
+        setupCopy(main.querySelector('.copy-button'));
         const { startDemo } = await import(`./digit-demo.js?v=${VERSION}`);
         startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`);
     }
