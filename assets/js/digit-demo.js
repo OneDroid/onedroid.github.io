@@ -14,6 +14,7 @@ const EXAMPLES = [
 
 const GRID = 28;
 const OVERSAMPLE = 4;
+const DRAW_TIME = 1100; // Milliseconds to draw an example.
 
 function pathToStroke(d) {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -80,12 +81,10 @@ function strokesToPixels(strokes, scratch) {
     return draw(GRID / 2 - mx / mass, GRID / 2 - my / mass);
 }
 
-export async function startDemo(el, modelUrl, descriptions) {
+export async function startDemo(el, modelUrl) {
     const canvas = el.querySelector('canvas');
     const answer = el.querySelector('.ring-answer');
     const result = el.querySelector('.demo-result');
-    const versionSize = el.querySelector('.version-size');
-    const versionText = el.querySelector('.version-text');
     const scratch = document.createElement('canvas');
     scratch.width = scratch.height = GRID * OVERSAMPLE;
 
@@ -107,6 +106,7 @@ export async function startDemo(el, modelUrl, descriptions) {
     let active = null;
     let isExample = false;
     let exampleIndex = 0;
+    let animation = 0;
 
     function paint() {
         const side = canvas.clientWidth;
@@ -135,18 +135,49 @@ export async function startDemo(el, modelUrl, descriptions) {
         result.textContent = isExample ? `${reading} Your turn.` : reading;
     }
 
-    function describeVersion() {
-        versionSize.textContent = descriptions[bits].size;
-        versionText.textContent = descriptions[bits].text;
+    function stopAnimation() {
+        cancelAnimationFrame(animation);
+        animation = 0;
+    }
+
+    function nextExample() {
+        stopAnimation();
+        // Examples sit slightly right of center, clear of the answer.
+        const stroke = pathToStroke(EXAMPLES[exampleIndex]).map((p) => ({ x: p.x * 0.8 + 0.17, y: p.y * 0.8 + 0.1 }));
+        exampleIndex = (exampleIndex + 1) % EXAMPLES.length;
+        isExample = true;
+        return stroke;
     }
 
     function showExample() {
-        // Examples sit slightly right of center, clear of the answer.
-        strokes = [pathToStroke(EXAMPLES[exampleIndex]).map((p) => ({ x: p.x * 0.8 + 0.17, y: p.y * 0.8 + 0.1 }))];
-        exampleIndex = (exampleIndex + 1) % EXAMPLES.length;
-        isExample = true;
+        strokes = [nextExample()];
         paint();
         read();
+    }
+
+    // Draws the next example the way a finger would, then reads it.
+    function drawExample() {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showExample();
+        const stroke = nextExample();
+        strokes = [];
+        paint();
+        answer.textContent = '';
+        result.textContent = 'Drawing one for you';
+        let start;
+        const step = (now) => {
+            start ??= now;
+            const t = Math.min(1, (now - start) / DRAW_TIME);
+            const eased = t * t * (3 - 2 * t);
+            strokes = [stroke.slice(0, 1 + Math.round(eased * (stroke.length - 1)))];
+            paint();
+            if (t < 1) {
+                animation = requestAnimationFrame(step);
+            } else {
+                animation = 0;
+                read();
+            }
+        };
+        animation = requestAnimationFrame(step);
     }
 
     const toPoint = (e) => {
@@ -156,6 +187,7 @@ export async function startDemo(el, modelUrl, descriptions) {
 
     canvas.addEventListener('pointerdown', (e) => {
         if (e.button !== 0 || active) return;
+        stopAnimation();
         if (isExample) strokes = [];
         isExample = false;
         active = { id: e.pointerId, stroke: [toPoint(e)] };
@@ -178,17 +210,17 @@ export async function startDemo(el, modelUrl, descriptions) {
     canvas.addEventListener('pointercancel', finish);
 
     el.querySelector('[data-action="clear"]').addEventListener('click', () => {
+        stopAnimation();
         strokes = [];
         isExample = false;
         paint();
         read();
     });
-    el.querySelector('[data-action="example"]').addEventListener('click', showExample);
+    el.querySelector('[data-action="example"]').addEventListener('click', drawExample);
     el.querySelectorAll('[name="precision"]').forEach((input) => {
         input.addEventListener('change', () => {
             bits = Number(input.value);
-            describeVersion();
-            read();
+            if (!animation) read(); // A drawing in progress is read when it's done.
         });
     });
 

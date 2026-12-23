@@ -351,10 +351,8 @@ a:hover { text-decoration-thickness: 4px; }
 
 .demo-result { margin-top: 8px; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.02em; }
 
-.version { margin-top: 14px; }
-.version-info { min-height: 2.9em; padding-inline: 4px; font-size: 0.875rem; line-height: 1.45; }
-.version-text { color: var(--screen-muted); }
-.version fieldset { min-width: 0; margin-top: 8px; border: 0; }
+.version { margin-top: 12px; }
+.version fieldset { min-width: 0; border: 0; }
 
 .segments { display: flex; padding: 4px; border-radius: 99px; background: var(--screen-tint); }
 .segments label { position: relative; flex: 1; }

@@ -29,12 +29,7 @@
     },
     "demo": {
       "title": "Draw a digit",
-      "note": "The AI is running right here in this page. Turn off your <span class=\"nowrap\">Wi-Fi</span> and try again.",
-      "versions": {
-        "8": { "size": "51 KB", "text": "That's the whole AI. It reads 98.5% of digits right." },
-        "4": { "size": "26 KB", "text": "Half the size, and it still reads 96.6% of digits right." },
-        "2": { "size": "13 KB", "text": "Too small. Now it gets more than half of them wrong." }
-      }
+      "note": "The AI is running right here in this page. Turn off your <span class=\"nowrap\">Wi-Fi</span> and try again."
     },
     "work": {
       "title": "Things we've made",

@@ -84,7 +84,7 @@ const icon = (paths, size = 20) =>
 
 const ICONS = {
     arrow: '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
-    trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/>'
+    brush: '<path d="m16 22-1-4"/><path d="M19 14a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2h-3a1 1 0 0 1-1-1V4a2 2 0 0 0-4 0v5a1 1 0 0 1-1 1H6a2 2 0 0 0-2 2v1a1 1 0 0 0 1 1"/><path d="M19 14H5l-1.973 6.767A1 1 0 0 0 4 22h16a1 1 0 0 0 .973-1.233z"/><path d="m8 22 1-4"/>'
 };
 
 const statusBar = `
@@ -109,7 +109,7 @@ const phone = ({ demo, brand }) => `
                     <h2 id="demo-title">${demo.title}</h2>
                     <p>${brand.name}</p>
                 </div>
-                <button class="icon-button" type="button" data-action="clear" aria-label="Clear the drawing">${icon(ICONS.trash)}</button>
+                <button class="icon-button" type="button" data-action="clear" aria-label="Clear the drawing">${icon(ICONS.brush)}</button>
             </header>
             <div class="pad">
                 <div class="ring">
@@ -120,7 +120,6 @@ const phone = ({ demo, brand }) => `
                 <p class="demo-result" role="status">Waking up the AI</p>
             </div>
             <div class="version">
-                <p class="version-info" aria-live="polite"><b class="version-size">${demo.versions[8].size}</b> <span class="version-text">${demo.versions[8].text}</span></p>
                 <fieldset>
                     <legend class="visually-hidden">Squeeze the AI</legend>
                     <div class="segments">
@@ -295,7 +294,7 @@ async function start() {
 
     if (page === 'home') {
         const { startDemo } = await import(`./digit-demo.js?v=${VERSION}`);
-        startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`, data.home.demo.versions);
+        startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`);
     }
 }
 

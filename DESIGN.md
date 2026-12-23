@@ -66,4 +66,5 @@ and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-Only in response to input, and scrolling stops being smooth under `prefers-reduced-motion`.
+Only in response to input. "Draw one for me" draws its digit stroke by stroke. Under
+`prefers-reduced-motion` the digit appears at once and scrolling stops being smooth.
