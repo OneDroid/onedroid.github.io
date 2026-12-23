@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '23';
+const VERSION = '32';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -57,11 +57,13 @@ function renderHeader(data) {
     });
 }
 
-function renderFooter({ brand, navigation }) {
+// The projects are the ones listed on the home page.
+function renderFooter({ brand, navigation, footer, home }) {
     const stores = [
         brand.playstore_url && { label: 'Google Play', url: brand.playstore_url },
         brand.appstore_url && { label: 'App Store', url: brand.appstore_url }
     ].filter(Boolean);
+    const projects = home.work.projects.slice(0, 3).map((p) => ({ label: p.title, url: p.link.url }));
     const list = (items) => `<ul>${items.map((item) => `<li>${link(item)}</li>`).join('')}</ul>`;
 
     document.getElementById('site-footer').innerHTML = `
@@ -71,8 +73,13 @@ function renderFooter({ brand, navigation }) {
                 <p>${brand.footer}</p>
                 <p><a href="mailto:${brand.email}">${brand.email}</a></p>
             </div>
-            <nav aria-label="Footer">${list(navigation)}</nav>
-            <nav aria-label="OneDroid elsewhere">${list([...stores, ...brand.socials])}</nav>
+            <section>
+                <h2>${footer.projects.title}</h2>
+                ${list(projects)}
+                ${link(footer.projects.more, 'footer-more')}
+            </section>
+            <nav aria-labelledby="footer-pages"><h2 id="footer-pages">${footer.pages_title}</h2>${list(navigation)}</nav>
+            <nav aria-labelledby="footer-socials"><h2 id="footer-socials">${footer.socials_title}</h2>${list([...stores, ...brand.socials])}</nav>
             <p class="copyright">&copy; ${new Date().getFullYear()} ${brand.name}</p>
         </div>`;
 }
@@ -135,7 +142,7 @@ const phone = ({ demo, brand }) => `
 // The whole card opens the first link. Any other links sit above it.
 const appCard = (app) => `
     <li class="app-card">
-        <div class="app-art"><img src="${root}${app.image}" alt="${app.alt}" width="1280" height="732" loading="lazy"></div>
+        <div class="app-art"><img src="${root}${app.image}?v=${VERSION}" alt="${app.alt}" width="1280" height="732" loading="lazy"></div>
         <h3>${app.title}</h3>
         <p>${app.text}</p>
         <p class="app-links">${app.links.map(({ label, url }) => `<a href="${href(url)}" aria-label="${app.title} on ${label}">${label}</a>`).join('')}</p>

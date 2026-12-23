@@ -13,6 +13,14 @@
       { "label": "YouTube", "url": "https://www.youtube.com/@one-droid" }
     ]
   },
+  "footer": {
+    "projects": {
+      "title": "Our projects",
+      "more": { "label": "See more", "url": "https://github.com/orgs/OneDroid/repositories" }
+    },
+    "pages_title": "Explore",
+    "socials_title": "Find us"
+  },
   "navigation": [
     { "label": "Our work", "url": "index.html#work" },
     { "label": "Research", "url": "pages/research.html" },
@@ -30,7 +38,7 @@
       "title": "Draw a digit"
     },
     "apps": {
-      "title": "Our apps",
+      "title": "Our Projects",
       "text": "Fix a photo, find a prompt, tune in to a radio station or build an image dataset.",
       "link": { "label": "See us on Google Play", "url": "https://play.google.com/store/apps/dev?id=5962956649726138071" },
       "items": [
@@ -38,7 +46,7 @@
           "title": "RePixel",
           "text": "Sharpen, restore and edit photos with AI that runs on your phone. It works offline.",
           "image": "assets/img/app-repixel.webp",
-          "alt": "RePixel's tools on a phone, beside before and after photos",
+          "alt": "RePixel's object remover, tool list and image extender screens",
           "links": [{ "label": "Google Play", "url": "https://play.google.com/store/apps/details?id=org.onedroid.image.enhancer" }]
         },
         {
@@ -64,6 +72,20 @@
           "image": "assets/img/app-datadroid.webp",
           "alt": "DataDroid's class list, auto-sort camera and class balance screens",
           "links": [{ "label": "GitHub", "url": "https://github.com/tawhidmonowar/DataDroid" }]
+        },
+        {
+          "title": "iPodcast",
+          "text": "Browse trending podcasts, subscribe to the ones you like and play any episode. Made for iPhone.",
+          "image": "assets/img/app-ipodcast.webp",
+          "alt": "iPodcast's home, player and episode list screens",
+          "links": [{ "label": "GitHub", "url": "https://github.com/OneDroid/iPodcast" }]
+        },
+        {
+          "title": "ReadOut",
+          "text": "Search millions of books, play free audiobooks and get AI summaries to read or hear. For Android and desktop.",
+          "image": "assets/img/app-readout.webp",
+          "alt": "ReadOut's home, book details and search screens",
+          "links": [{ "label": "GitHub", "url": "https://github.com/tawhidmonowar/ReadOut" }]
         }
       ]
     },

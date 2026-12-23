@@ -40,7 +40,7 @@ Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
 
 ## Shape and layout
 
-- Tile radius 28px on phones, 36px on tablets, 44px on desktop. Padding 24, 32 and 44px.
+- Tile radius 28px on phones, 36px on tablets, 44px on desktop. App card pictures use 20px. Padding 24, 32 and 44px.
 - Gaps between tiles are 12px on phones and 16px above. The page edge uses 12 and 24px.
 - Tiles on a row have different widths, so they don't read as a row of identical cards.
 - Content is at most 1240px wide. Breakpoints: 640, 720, 800, 960 and 1100px.
@@ -55,7 +55,7 @@ Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
 - Every control is at least 44px tall, except footer links on desktop, with a 3px focus ring.
 - The drawing ring copies the logo: a circle with a gap where the answer appears.
 - App cards are a picture with the name, one sentence and store links under it. The whole
-  card opens the first link. Two in a row from 640px.
+  card opens the first link. Two in a row from 640px, three from 960px.
 - The phone is drawn in CSS and holds the working demo. Every button in it does something;
   only the status bar is for show.
 
@@ -73,8 +73,8 @@ and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-The hero light is the one thing that moves by itself: colors rise from the bottom when
-the page opens, then drift slowly behind the phone. It is CSS only, and a still picture
-under `prefers-reduced-motion`. Everything else moves
-only in response to input. "Draw one for me" draws its digit stroke by stroke, as if
-by hand. Scrolling stops being smooth under `prefers-reduced-motion`.
+Two things move by themselves. The hero light rises from the bottom when the page opens,
+then drifts slowly behind the phone. It is CSS only. The phone draws one digit, stroke by
+stroke as if by hand, the first time its pad is on screen, and "Draw one for me" does the
+same again. Under `prefers-reduced-motion` the light is a still picture and the first digit
+is already drawn. Everything else moves only in response to input. Scrolling stops being smooth under `prefers-reduced-motion`.

@@ -428,8 +428,8 @@ a:hover { text-decoration-thickness: 4px; }
 .arrow-link:hover svg { transform: translateX(4px); }
 
 .app-grid { display: grid; gap: 40px var(--gap); }
-.app-card { position: relative; }
-.app-art { overflow: hidden; border-radius: var(--radius); background: var(--dark-tile); }
+.app-card { --card-radius: 20px; position: relative; }
+.app-art { overflow: hidden; border-radius: var(--card-radius); background: var(--dark-tile); }
 .app-art img { width: 100%; height: auto; transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
 .app-card:hover img { transform: scale(1.03); }
 .app-card h3, .app-card p { padding-inline: 12px; }
@@ -439,12 +439,16 @@ a:hover { text-decoration-thickness: 4px; }
 .app-links { display: flex; gap: 20px; margin-top: 4px; }
 .app-links a { position: relative; z-index: 1; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .app-links a:first-child { position: static; }
-.app-links a:first-child::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.app-links a:first-child::after { content: ''; position: absolute; inset: 0; border-radius: var(--card-radius); }
 .app-links a:first-child:focus-visible { outline: none; }
 .app-links a:first-child:focus-visible::after { outline: 3px solid currentColor; outline-offset: 3px; }
 
 @media (min-width: 640px) {
   .app-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
+}
+
+@media (min-width: 960px) {
+  .app-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -552,12 +556,16 @@ a:hover { text-decoration-thickness: 4px; }
 .footer-brand, .copyright { grid-column: 1 / -1; }
 .footer-brand p + p { margin-top: 8px; }
 .footer-name { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.04em; }
+.site-footer h2 { margin-bottom: 8px; font-size: 1.0625rem; line-height: 1.3; letter-spacing: -0.02em; }
+.footer-more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 10px; padding: 0 20px; border: 2px solid var(--bar-text); border-radius: 99px; font-weight: 500; text-decoration: none; }
+.footer-more:hover { background: var(--bar-text); color: var(--bar); }
+.footer-more:focus-visible { border-radius: 99px; }
 .site-footer li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .site-footer li a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .copyright { color: var(--bar-muted); }
 
 @media (min-width: 800px) {
-  .footer-grid { grid-template-columns: 2fr 1fr 1fr; }
+  .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
   .footer-brand { grid-column: auto; }
   .site-footer li a { min-height: 36px; }
 }

@@ -15,6 +15,7 @@ const EXAMPLES = [
 const GRID = 28;
 const OVERSAMPLE = 4;
 const DRAW_TIME = 1800; // Milliseconds to draw an example.
+const OPENING_PAUSE = 500; // Milliseconds of empty pad before the first drawing.
 const MAX_STEP = 50; // Slow frames advance this much at most, so the drawing never jumps.
 
 function pathToStroke(d) {
@@ -108,6 +109,7 @@ export async function startDemo(el, modelUrl) {
     let isExample = false;
     let exampleIndex = 0;
     let animation = 0;
+    let opening = null; // Waits for the pad to be on screen, then draws the first example.
 
     function paint() {
         const side = canvas.clientWidth;
@@ -137,6 +139,7 @@ export async function startDemo(el, modelUrl) {
     }
 
     function stopAnimation() {
+        opening?.disconnect();
         cancelAnimationFrame(animation);
         animation = 0;
     }
@@ -157,18 +160,18 @@ export async function startDemo(el, modelUrl) {
     }
 
     // Draws the next example the way a finger would, then reads it.
-    function drawExample() {
+    function drawExample(pause = 0) {
         const stroke = nextExample();
         strokes = [];
         paint();
         answer.textContent = '';
         result.textContent = 'Drawing one for you';
-        let elapsed = 0;
+        let elapsed = -pause;
         let last;
         const step = (now) => {
             elapsed += Math.min(MAX_STEP, now - (last ?? now));
             last = now;
-            const t = Math.min(1, elapsed / DRAW_TIME);
+            const t = Math.min(1, Math.max(0, elapsed / DRAW_TIME));
             const eased = t * t * (3 - 2 * t);
             strokes = [stroke.slice(0, 1 + Math.round(eased * (stroke.length - 1)))];
             paint();
@@ -218,7 +221,7 @@ export async function startDemo(el, modelUrl) {
         paint();
         read();
     });
-    el.querySelector('[data-action="example"]').addEventListener('click', drawExample);
+    el.querySelector('[data-action="example"]').addEventListener('click', () => drawExample());
     el.querySelectorAll('[name="precision"]').forEach((input) => {
         input.addEventListener('change', () => {
             bits = Number(input.value);
@@ -228,5 +231,13 @@ export async function startDemo(el, modelUrl) {
 
     new ResizeObserver(paint).observe(canvas);
 
-    showExample();
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        showExample();
+    } else {
+        read();
+        opening = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting) drawExample(OPENING_PAUSE);
+        }, { threshold: 0.6 });
+        opening.observe(canvas);
+    }
 }
