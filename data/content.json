@@ -20,6 +20,7 @@
   ],
   "home": {
     "hero": {
+      "label": "On-device AI",
       "title": "Let your phone do the thinking",
       "text": "We make apps and games with the AI built in. It works on a plane or in a tunnel, and what you type or snap stays on your phone.",
       "primary": { "label": "See our work", "url": "#work" },
@@ -27,7 +28,7 @@
     },
     "demo": {
       "title": "Draw a digit",
-      "note": "The AI is running right here in this page. Turn off your Wi-Fi and try again.",
+      "note": "The AI is running right here in this page. Turn off your <span class=\"nowrap\">Wi-Fi</span> and try again.",
       "versions": {
         "8": { "size": "51 KB", "text": "That's the whole AI. It reads 98.5% of digits right." },
         "4": { "size": "26 KB", "text": "Half the size, and it still reads 96.6% of digits right." },

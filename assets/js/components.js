@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '9';
+const VERSION = '10';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -18,11 +18,8 @@ const link = ({ label, url }, className = '') =>
 
 /* Header and footer ------------------------------------------------------ */
 
-const logo = () => `
-    <picture>
-        <source srcset="${root}assets/img/logo-dark.png" media="(prefers-color-scheme: dark)">
-        <img src="${root}assets/img/logo-light.png" width="48" height="48" alt="">
-    </picture>`;
+// The dark logo has white lettering, for the black header.
+const logo = () => `<img src="${root}assets/img/logo-dark.png" width="48" height="48" alt="">`;
 
 function renderHeader(data) {
     const header = document.getElementById('site-header');
@@ -82,49 +79,79 @@ function renderFooter({ brand, navigation }) {
 
 /* Pages ------------------------------------------------------------------ */
 
+const icon = (paths, size = 20) =>
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+
+const ICONS = {
+    arrow: '<path d="M4 12h16"/><path d="m14 6 6 6-6 6"/>',
+    trash: '<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/>'
+};
+
+const statusBar = `
+    <div class="phone-status" aria-hidden="true">
+        <span>9:41</span>
+        <i class="phone-camera"></i>
+        <svg width="62" height="14" viewBox="0 0 62 14" fill="currentColor">
+            <rect x="0" y="9" width="3" height="4" rx="1"/><rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/><rect x="9" y="4" width="3" height="9" rx="1"/><rect x="13.5" y="1" width="3" height="12" rx="1"/>
+            <path d="M28.5 13 20 4.5a12 12 0 0 1 17 0Z"/>
+            <rect x="41" y="1.5" width="18" height="11" rx="3.5"/><rect x="60" y="5" width="2" height="4" rx="1"/>
+        </svg>
+    </div>`;
+
+// The demo as an app on a phone. The bottom of the phone runs off the hero.
+const phone = ({ demo, brand }) => `
+    <section class="phone" aria-labelledby="demo-title">
+        <div class="phone-screen">
+            ${statusBar}
+            <header class="app-bar">
+                <img src="${root}assets/img/logo-light.png" width="40" height="40" alt="">
+                <div>
+                    <h2 id="demo-title">${demo.title}</h2>
+                    <p>${brand.name}</p>
+                </div>
+                <button class="icon-button" type="button" data-action="clear" aria-label="Clear the drawing">${icon(ICONS.trash)}</button>
+            </header>
+            <div class="pad">
+                <div class="ring">
+                    <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M75 154A218 218 0 1 1 64 319"/></svg>
+                    <span class="ring-answer" aria-hidden="true"></span>
+                    <canvas role="img" aria-label="Drawing area. Draw a digit from 0 to 9 with a mouse, pen or finger."></canvas>
+                </div>
+                <p class="demo-result" role="status">Waking up the AI</p>
+            </div>
+            <div class="version">
+                <p class="version-info" aria-live="polite"><b class="version-size">${demo.versions[8].size}</b> <span class="version-text">${demo.versions[8].text}</span></p>
+                <fieldset>
+                    <legend class="visually-hidden">Squeeze the AI</legend>
+                    <div class="segments">
+                        ${[8, 4, 2].map((bits) => `
+                        <label><input type="radio" name="precision" value="${bits}"${bits === 8 ? ' checked' : ''}><span>${bits}-bit</span></label>`).join('')}
+                    </div>
+                </fieldset>
+            </div>
+            <button class="button demo-example" type="button" data-action="example">Draw one for me</button>
+        </div>
+    </section>`;
+
 function homePage({ home, brand }) {
     const { hero, demo, work, approach, contact } = home;
     const { featured } = work;
     const projectColors = ['peach', 'green', 'lilac'];
     return `
-    <div class="wrap hero" id="demo">
-        <section class="tile pink hero-copy">
-            <h1>${hero.title}</h1>
-            <div>
+    <div class="hero" id="demo">
+        <div class="wrap hero-grid">
+            <section class="hero-copy">
+                <p class="hero-brand"><img src="${root}assets/img/logo-light.png" width="48" height="48" alt=""><span><b>${brand.name}</b> ${hero.label}</span></p>
+                <h1>${hero.title}</h1>
                 <p class="lead">${hero.text}</p>
                 <div class="actions">
                     ${link(hero.primary, 'button')}
-                    ${link(hero.secondary, 'button button-secondary')}
+                    <a class="button button-secondary" href="${href(hero.secondary.url)}">${hero.secondary.label}${icon(ICONS.arrow)}</a>
                 </div>
-            </div>
-        </section>
-        <section class="tile yellow demo" aria-labelledby="demo-title">
-            <h2 id="demo-title">${demo.title}</h2>
-            <div class="ring">
-                <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M75 154A218 218 0 1 1 64 319"/></svg>
-                <span class="ring-answer" aria-hidden="true"></span>
-                <canvas role="img" aria-label="Drawing area. Draw a digit from 0 to 9 with a mouse, pen or finger."></canvas>
-            </div>
-            <p class="demo-result" role="status">Waking up the AI</p>
-            <div class="demo-controls">
-                <button class="button" type="button" data-action="example">Draw one for me</button>
-                <button class="button button-secondary" type="button" data-action="clear">Clear</button>
-            </div>
-            <p class="demo-note">${demo.note}</p>
-        </section>
-        <section class="tile blue version" aria-label="Size of the AI">
-            <div aria-live="polite">
-                <p class="version-size">${demo.versions[8].size}</p>
-                <p class="version-text">${demo.versions[8].text}</p>
-            </div>
-            <fieldset>
-                <legend>Squeeze it</legend>
-                <div class="segments">
-                    ${[8, 4, 2].map((bits) => `
-                    <label><input type="radio" name="precision" value="${bits}"${bits === 8 ? ' checked' : ''}><span>${bits}-bit</span></label>`).join('')}
-                </div>
-            </fieldset>
-        </section>
+                <p class="demo-note">${demo.note}</p>
+            </section>
+            ${phone({ demo, brand })}
+        </div>
     </div>
 
     <section class="wrap section" id="work">
