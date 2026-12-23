@@ -33,10 +33,12 @@
   --bar-hover: #262626;
   --bar-line: #333333;
 
-  /* The hero sky, and the phone in front of it. */
-  --sky-pale: #E3F2FF;
-  --sky: #7CCFFF;
-  --sky-deep: #3390FF;
+  /* The hero's light, from left to right, and the phone in front of it. */
+  --light-blue: #2454FF;
+  --light-violet: #7A2BFF;
+  --light-red: #FF2E3D;
+  --light-amber: #FF9D00;
+  --light-green: #00B04F;
   --screen: #FFFFFF;
   --screen-tint: #EEF4FB;
   --screen-muted: #55606E;
@@ -243,29 +245,86 @@ a:hover { text-decoration-thickness: 4px; }
 .hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(60% 90% at 0% 0%, var(--sky-pale), transparent),
-    linear-gradient(115deg, #C4E4FF 0%, var(--sky) 58%, var(--sky-deep) 100%);
-  color: var(--ink);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--page);
 }
 
-/* White dots that fade in towards the right edge. */
-.hero::before {
+/* Colored light that rises from the bottom when the page opens, then drifts.
+   Two layers move at different speeds so the colors keep mixing. */
+.hero-light { position: absolute; inset: 0; pointer-events: none; animation: light-rise 3.2s cubic-bezier(0.23, 1, 0.32, 1) both; }
+
+.hero-light::before, .hero-light::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, rgb(255 255 255 / 0.35) 1.5px, transparent 2px) 0 0 / 12px 12px;
-  mask-image: linear-gradient(100deg, transparent 62%, #000000 100%);
+  inset: 0 -12% -12%;
+  background-blend-mode: screen;
+  mix-blend-mode: screen;
+  will-change: transform;
 }
 
-.hero-network { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+/* --reach is how far up the light gets, --base how high above the bottom it starts. */
+.hero-light { --reach: 100%; --base: 0%; }
+
+.hero-light::before {
+  background:
+    radial-gradient(24% calc(var(--reach) * 0.72) at 3% calc(102% - var(--base)), var(--light-blue), transparent),
+    radial-gradient(21% calc(var(--reach) * 0.5) at 21% calc(104% - var(--base)), var(--light-violet), transparent),
+    radial-gradient(21% calc(var(--reach) * 0.62) at 40% calc(104% - var(--base)), var(--light-red), transparent),
+    radial-gradient(18% calc(var(--reach) * 0.68) at 57% calc(104% - var(--base)), var(--light-amber), transparent),
+    radial-gradient(16% calc(var(--reach) * 0.8) at 86% calc(104% - var(--base)), var(--light-green), transparent),
+    radial-gradient(18% calc(var(--reach) * 0.95) at 101% calc(100% - var(--base)), var(--light-blue), transparent);
+  opacity: 0.72;
+  animation: light-drift 14s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.hero-light::after {
+  background:
+    radial-gradient(22% calc(var(--reach) * 0.55) at 12% calc(100% - var(--base)), var(--light-blue), transparent),
+    radial-gradient(18% calc(var(--reach) * 0.5) at 33% calc(102% - var(--base)), var(--light-violet), transparent),
+    radial-gradient(18% calc(var(--reach) * 0.6) at 49% calc(102% - var(--base)), var(--light-red), transparent),
+    radial-gradient(14% calc(var(--reach) * 0.75) at 94% calc(100% - var(--base)), var(--light-blue), transparent);
+  opacity: 0.5;
+  animation: light-drift-back 19s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+/* The phone sits under the text here, so the light starts behind its top half. */
+@media (max-width: 959px) {
+  .hero-light { --reach: 620px; --base: 440px; }
+}
+
+@keyframes light-rise {
+  from { opacity: 0; transform: translateY(45%) scaleY(0.9); }
+  65% { opacity: 1; }
+}
+
+@keyframes light-drift {
+  0%, 100% { transform: translate(-6%, 2%) scale(1.04, 1); }
+  35% { transform: translate(6%, -3%) scale(1.1, 1.16); }
+  70% { transform: translate(1%, 4%) scale(1.03, 0.9); }
+}
+
+@keyframes light-drift-back {
+  0%, 100% { transform: translate(9%, 0) scale(1.05, 0.92); }
+  40% { transform: translate(-9%, -2%) scale(1.12, 1.18); }
+  75% { transform: translate(-1%, 5%) scale(1, 0.96); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-light, .hero-light::before, .hero-light::after { animation: none; }
+}
 
 .hero-grid { position: relative; display: grid; gap: 48px; padding-top: 48px; }
 
 .hero-copy { padding-inline: 12px; }
 .hero-copy h1 { margin-top: 24px; font-size: var(--text-hero); line-height: 1.08; letter-spacing: -0.04em; }
-.hero-copy .lead { margin-top: 24px; }
-.hero-copy .button { gap: 8px; padding-inline: 22px; }
+.hero-copy .lead { margin-top: 24px; color: #D6D6DB; }
+
+/* Light buttons, because the hero is dark. */
+.hero-copy .button { gap: 8px; padding-inline: 22px; border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
+.hero-copy .button:hover { border-color: #DADADF; background: #DADADF; }
+.hero-copy .button-secondary { border-color: rgb(255 255 255 / 0.5); background: rgb(0 0 0 / 0.35); color: #FFFFFF; }
+.hero-copy .button-secondary:hover { border-color: #FFFFFF; background: #FFFFFF; color: var(--ink); }
+.hero-copy .button:focus-visible { outline-color: #FFFFFF; }
 
 @media (max-width: 399px) {
   .hero-copy .button { gap: 6px; padding-inline: 16px; font-size: var(--text-small); }

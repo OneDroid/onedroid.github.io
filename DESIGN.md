@@ -3,7 +3,8 @@
 Direction: colorful rounded tiles on a black page, like a shelf of toys. Friendly
 enough for games, with a working AI in the middle of it. The owner picked this
 look over two others on 17 December 2026. On 23 December 2026 they asked for a black
-header and footer, and a sky-blue hero with the digit demo inside a phone, then a black page.
+header and footer with the digit demo inside a phone, then a black page, then a black
+hero lit from below like the one on Google AI Studio.
 
 ## Color
 
@@ -22,8 +23,9 @@ Tiles always carry `--ink` (`#17130F`) text:
 `--pink` `#FFD2E1`, `--yellow` `#FFDD55`, `--blue` `#A9D2FF`, `--green` `#B5EBBD`,
 `--peach` `#FFC39B`, `--lilac` `#DCD0FF`.
 
-The header and footer blend into the page and use `logo-dark.png`. The hero runs from `--sky-pale` through `--sky` to
-`--sky-deep` with ink text, and the phone's screen is always light (`--screen`,
+The header and footer blend into the page and use `logo-dark.png`. So does the hero, with
+white text and white buttons. The `--light-*` colors are for the glow at its bottom only,
+and the phone's screen is always light (`--screen`,
 `--screen-tint`, `--screen-muted`).
 
 - Neighboring tiles never share a color.
@@ -45,7 +47,7 @@ Headings are sentence case, bold and tight (-0.03em to -0.055em). Sizes are the
   The header switches to the menu button below 800px.
 - The hero is the one full-width band: copy on the left, phone on the right, and the
   phone stacked under the copy below 960px. The phone's bottom edge runs off the band.
-- No shadows, no gradients, no borders on tiles. The hero sky has the only gradient.
+- No shadows, no gradients, no borders on tiles. The hero light has the only gradients.
 
 ## Components
 
@@ -66,8 +68,8 @@ and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-The hero background is the one thing that moves by itself: a neural network whose
-signals all end in the phone, which glows as they arrive (`hero-animation.js`). It stops
-off screen and is a still picture under `prefers-reduced-motion`. Everything else moves
+The hero light is the one thing that moves by itself: colors rise from the bottom when
+the page opens, then drift slowly behind the phone. It is CSS only, and a still picture
+under `prefers-reduced-motion`. Everything else moves
 only in response to input. "Draw one for me" draws its digit stroke by stroke, as if
 by hand. Scrolling stops being smooth under `prefers-reduced-motion`.
