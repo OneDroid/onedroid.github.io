@@ -21,15 +21,14 @@
   ],
   "home": {
     "hero": {
-      "label": "On-device AI",
+      "label": "Studio",
       "title": "Let your phone do the thinking",
-      "text": "We make apps and games with the AI built in. It works on a plane or in a tunnel, and what you type or snap stays on your phone.",
+      "text": "OneDroid creates mobile apps, <span class=\"nowrap\">AI-powered</span> solutions, and smart technology that make life better.",
       "primary": { "label": "See our work", "url": "#work" },
       "secondary": { "label": "Say hello", "url": "#contact" }
     },
     "demo": {
-      "title": "Draw a digit",
-      "note": "The AI is running right here in this page. Turn off your <span class=\"nowrap\">Wi-Fi</span> and try again."
+      "title": "Draw a digit"
     },
     "work": {
       "title": "Things we've made",

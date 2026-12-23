@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '12';
+const VERSION = '18';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -147,7 +147,6 @@ function homePage({ home, brand }) {
                     ${link(hero.primary, 'button')}
                     <a class="button button-secondary" href="${href(hero.secondary.url)}">${hero.secondary.label}${icon(ICONS.arrow)}</a>
                 </div>
-                <p class="demo-note">${demo.note}</p>
             </section>
             ${phone({ demo, brand })}
         </div>

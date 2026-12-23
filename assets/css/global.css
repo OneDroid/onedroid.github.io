@@ -264,9 +264,13 @@ a:hover { text-decoration-thickness: 4px; }
 .hero-copy h1 { margin-top: 24px; font-size: var(--text-hero); line-height: 1.08; letter-spacing: -0.04em; }
 .hero-copy .lead { margin-top: 24px; }
 .hero-copy .button { gap: 8px; padding-inline: 22px; }
+
+@media (max-width: 399px) {
+  .hero-copy .button { gap: 6px; padding-inline: 16px; font-size: var(--text-small); }
+}
+
 .hero-brand { display: flex; align-items: center; gap: 12px; font-size: clamp(1.25rem, 2vw, 1.625rem); letter-spacing: -0.03em; }
 .nowrap { white-space: nowrap; }
-.demo-note { margin-top: 24px; max-width: 28em; font-size: var(--text-small); line-height: 1.45; }
 
 @media (min-width: 960px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) 380px; gap: 64px; padding-top: 56px; }
@@ -283,6 +287,7 @@ a:hover { text-decoration-thickness: 4px; }
   position: relative;
   width: 100%;
   max-width: 380px;
+  align-self: end;
   margin: 0 auto -4px; /* Hides the rim along the cut edge. */
   padding: 11px 11px 0;
   border-radius: 58px 58px 0 0;
@@ -352,7 +357,7 @@ a:hover { text-decoration-thickness: 4px; }
 .segments input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 
 .demo-example { width: 100%; margin-top: 12px; }
-.demo-failed .demo-example, .demo-failed .icon-button, .demo-failed .demo-note, .demo-failed canvas, .demo-failed .version { display: none; }
+.demo-failed .demo-example, .demo-failed .icon-button, .demo-failed canvas, .demo-failed .version { display: none; }
 
 /* Home: work ------------------------------------------------------------- */
 
