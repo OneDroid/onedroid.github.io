@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '18';
+const VERSION = '19';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 
@@ -138,6 +138,7 @@ function homePage({ home, brand }) {
     const projectColors = ['peach', 'green', 'lilac'];
     return `
     <div class="hero" id="demo">
+        <canvas class="hero-network" aria-hidden="true"></canvas>
         <div class="wrap hero-grid">
             <section class="hero-copy">
                 <p class="hero-brand"><img src="${root}assets/img/logo-light.png" width="48" height="48" alt=""><span><b>${brand.name}</b> <span class="nowrap">${hero.label}</span></span></p>
@@ -292,6 +293,7 @@ async function start() {
     }
 
     if (page === 'home') {
+        import(`./hero-animation.js?v=${VERSION}`).then(({ startHeroAnimation }) => startHeroAnimation(document.getElementById('demo')));
         const { startDemo } = await import(`./digit-demo.js?v=${VERSION}`);
         startDemo(document.getElementById('demo'), `${root}assets/model/digits.bin`);
     }

@@ -83,7 +83,7 @@ function strokesToPixels(strokes, scratch) {
 }
 
 export async function startDemo(el, modelUrl) {
-    const canvas = el.querySelector('canvas');
+    const canvas = el.querySelector('.ring canvas');
     const answer = el.querySelector('.ring-answer');
     const result = el.querySelector('.demo-result');
     const scratch = document.createElement('canvas');

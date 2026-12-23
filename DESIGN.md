@@ -66,5 +66,8 @@ and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-Only in response to input. "Draw one for me" draws its digit stroke by stroke, as if
+The hero background is the one thing that moves by itself: a neural network whose
+signals all end in the phone, which glows as they arrive (`hero-animation.js`). It stops
+off screen and is a still picture under `prefers-reduced-motion`. Everything else moves
+only in response to input. "Draw one for me" draws its digit stroke by stroke, as if
 by hand. Scrolling stops being smooth under `prefers-reduced-motion`.
