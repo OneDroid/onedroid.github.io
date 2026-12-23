@@ -1,6 +1,6 @@
 // Renders every page from data/content.json. Edit the copy there, not here.
 
-const VERSION = '10';
+const VERSION = '12';
 const root = document.body.dataset.root;
 const page = document.body.dataset.page;
 

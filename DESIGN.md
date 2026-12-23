@@ -1,28 +1,28 @@
 # OneDroid design system
 
-Direction: colorful rounded tiles on a plain page, like a shelf of toys. Friendly
+Direction: colorful rounded tiles on a black page, like a shelf of toys. Friendly
 enough for games, with a working AI in the middle of it. The owner picked this
 look over two others on 17 December 2026. On 23 December 2026 they asked for a black
-header and footer, and a sky-blue hero with the digit demo inside a phone.
+header and footer, and a sky-blue hero with the digit demo inside a phone, then a black page.
 
 ## Color
 
 Pages use the token names, never raw values.
 
-| Token | Light | Dark | Role |
-|---|---|---|---|
-| `--page` | `#FFFFFF` | `#17130F` | Page background |
-| `--text` | `#17130F` | `#FBF6F0` | Text on the page |
-| `--muted` | `#5C544C` | `#BDB2A6` | Secondary text on the page |
-| `--line` | `#E4DED7` | `#3A332C` | Dividers |
-| `--dark-tile` | `#17130F` | `#2B2520` | The one dark tile, for the chart |
+The site is black for everyone and ignores the visitor's light or dark setting.
 
-Tile colors are the same in both themes and always carry `--ink` (`#17130F`) text:
+| Token | Value | Role |
+|---|---|---|
+| `--page` | `#000000` | Page, header and footer background |
+| `--text` | `#FFFFFF` | Text on the page |
+| `--muted` | `#B3B3B3` | Secondary text on the page |
+| `--dark-tile` | `#1F1F1F` | The one dark tile, for the chart |
+
+Tiles always carry `--ink` (`#17130F`) text:
 `--pink` `#FFD2E1`, `--yellow` `#FFDD55`, `--blue` `#A9D2FF`, `--green` `#B5EBBD`,
 `--peach` `#FFC39B`, `--lilac` `#DCD0FF`.
 
-The header and footer are black (`--bar` `#000000`) with white text in both themes, so
-they always use `logo-dark.png`. The hero runs from `--sky-pale` through `--sky` to
+The header and footer blend into the page and use `logo-dark.png`. The hero runs from `--sky-pale` through `--sky` to
 `--sky-deep` with ink text, and the phone's screen is always light (`--screen`,
 `--screen-tint`, `--screen-muted`).
 
@@ -66,5 +66,5 @@ and "model" only where it helps. Numbers on the page must be measured.
 
 ## Motion
 
-Only in response to input. "Draw one for me" draws its digit stroke by stroke. Under
-`prefers-reduced-motion` the digit appears at once and scrolling stops being smooth.
+Only in response to input. "Draw one for me" draws its digit stroke by stroke, as if
+by hand. Scrolling stops being smooth under `prefers-reduced-motion`.

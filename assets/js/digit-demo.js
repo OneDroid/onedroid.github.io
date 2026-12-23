@@ -14,14 +14,15 @@ const EXAMPLES = [
 
 const GRID = 28;
 const OVERSAMPLE = 4;
-const DRAW_TIME = 1100; // Milliseconds to draw an example.
+const DRAW_TIME = 1800; // Milliseconds to draw an example.
+const MAX_STEP = 50; // Slow frames advance this much at most, so the drawing never jumps.
 
 function pathToStroke(d) {
     const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     path.setAttribute('d', d);
     const length = path.getTotalLength();
-    return Array.from({ length: 61 }, (_, i) => {
-        const p = path.getPointAtLength((length * i) / 60);
+    return Array.from({ length: 241 }, (_, i) => {
+        const p = path.getPointAtLength((length * i) / 240);
         return { x: p.x / 100, y: p.y / 100 };
     });
 }
@@ -157,16 +158,17 @@ export async function startDemo(el, modelUrl) {
 
     // Draws the next example the way a finger would, then reads it.
     function drawExample() {
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showExample();
         const stroke = nextExample();
         strokes = [];
         paint();
         answer.textContent = '';
         result.textContent = 'Drawing one for you';
-        let start;
+        let elapsed = 0;
+        let last;
         const step = (now) => {
-            start ??= now;
-            const t = Math.min(1, (now - start) / DRAW_TIME);
+            elapsed += Math.min(MAX_STEP, now - (last ?? now));
+            last = now;
+            const t = Math.min(1, elapsed / DRAW_TIME);
             const eased = t * t * (3 - 2 * t);
             strokes = [stroke.slice(0, 1 + Math.round(eased * (stroke.length - 1)))];
             paint();

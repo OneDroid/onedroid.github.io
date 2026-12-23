@@ -8,14 +8,13 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  --page: #FFFFFF;
-  --text: #17130F;
-  --muted: #5C544C;
-  --line: #E4DED7;
+  --page: #000000;
+  --text: #FFFFFF;
+  --muted: #B3B3B3;
 
-  /* Tiles keep the same colors and dark text in both themes. */
+  /* Tiles carry dark text. */
   --ink: #17130F;
   --ink-hover: #463D34;
   --pink: #FFD2E1;
@@ -25,12 +24,12 @@
   --peach: #FFC39B;
   --lilac: #DCD0FF;
   --answer: #0B5AD6;
-  --dark-tile: #17130F;
+  --dark-tile: #1F1F1F;
 
-  /* The header and footer are black in both themes. */
-  --bar: #000000;
-  --bar-text: #FFFFFF;
-  --bar-muted: #B3B3B3;
+  /* The header and footer sit on the same black as the page. */
+  --bar: var(--page);
+  --bar-text: var(--text);
+  --bar-muted: var(--muted);
   --bar-hover: #262626;
   --bar-line: #333333;
 
@@ -64,16 +63,6 @@
 
 @media (min-width: 1100px) {
   :root { --radius: 44px; --pad: 44px; }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --page: #17130F;
-    --text: #FBF6F0;
-    --muted: #BDB2A6;
-    --line: #3A332C;
-    --dark-tile: #2B2520;
-  }
 }
 
 /* Base ------------------------------------------------------------------- */
